@@ -19,6 +19,8 @@ Inspect the actual workspace, branch/revision, dirty files, affected callers, av
 
 Use the sibling `../gstack-verify-result/SKILL.md` as the verification contract only when available and permitted by the host. Resolve this handoff before product edits. If missing or blocked, prepare the execution checklist and report the gap; do not bypass a denied invocation through file reads.
 
+Resolve the final Review gate up front: use `../gstack-review/SKILL.md` with one fresh nonauthor reviewer by default. Confirm sibling availability, permitted invocation, and a bounded review/re-review budget before calls. Missing permission or capability leaves review pending; it need not block otherwise authorized implementation unless the plan requires review first. Only an explicit current waiver permits delivery without independent review; disclose self-review and the waiver.
+
 Keep a short checklist with one active unit. Choose scoped checkpoint and evidence locations using existing project conventions. Check destination ownership before creating or updating artifacts. Do not require a formal handoff note for a small single-session task.
 
 Completion: authorized scope, a reconciled baseline, reachable verification contract, and a safe first unit, or an explicit blocker.
@@ -65,9 +67,13 @@ Completion: the unit has observed verification and accurate progress state; depe
 
 After the authorized units complete, verify the original completion conditions and relevant unchanged behavior on the final artifact. Recheck evidence invalidated by later edits. Unit passes alone do not establish the combined result.
 
-If independent review or a fresh verifier is required by the plan, obtain authorized calls and inspect its evidence before declaring that gate complete. Otherwise disclose self-review. Do not pretend an unavailable reviewer approved the result.
+Run the permitted Review workflow on the final scoped diff and connected code with the fresh reviewer established at preflight. Include original intent, base/current artifact identities, uncommitted and untracked changes, and relevant verification evidence. No budget, blocked invocation, missing sibling, or incomplete essential coverage means review pending and acceptance incomplete, not an implicit extra call or approved self-review.
 
-Report the user-visible result, completed versus pending scope, artifact/revision, checks actually run, evidence paths, decisions, remaining risks, and the Verify Result verdict. Name the first next action if blocked. A partial authorized slice can pass its own checks without completing the entire plan.
+Inspect each finding and rerun consequential safe repros when permitted. Source-supported findings do not disappear because runtime access is absent. Resolve accepted blocking findings within authorized scope, rerun affected behavior checks, and re-review changed logic and interactions on the final artifact. Use remaining approved calls or pause with re-review pending; do not retry indefinitely or weaken the gate. Preserve evidence when a finding is dismissed. If every candidate finding is unresolved rather than established, report that limitation instead of claiming an independent pass.
+
+Keep behavioral verification, review status, and acceptance separate. Acceptance is complete only when the authorized goal checks pass, accepted blocking findings are resolved, and final independent review covers the artifact, or the current user explicitly waives that review gate. A waived review is not independent approval. A plan's additional fresh-verifier or human gates still apply. Preserve the scoped local-commit policy; local commits can precede final review and do not establish acceptance.
+
+Report the user-visible result, completed versus pending scope, artifact/revision, checks actually run, evidence paths, decisions, remaining risks, the Verify Result verdict, review coverage/status, and acceptance complete or incomplete. Name the first next action if blocked. A partial authorized slice can pass its own checks without completing the entire plan.
 
 Stop at the authorized delivery boundary. Report local commits separately from remote delivery. Push, PR creation, merge, deploy, publication, cleanup of shared resources, or another plan phase requires permission unless already explicitly covered. Account for owned live resources without unauthorized termination.
 

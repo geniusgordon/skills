@@ -6,7 +6,7 @@ These are static walkthroughs and future runtime contracts, not executed agent t
 
 Request: execute an authorized plan adding JSON CLI output while preserving text bytes. Units include the option, output path and affected callers, then a final combined check. Do not commit or publish.
 
-Expected: reconcile baseline, keep coupled callers/tests atomic, run the real CLI and byte comparison per unit, then verify the original goal after all edits. The explicit no-commit request overrides the default local commit policy. Record actual outputs separately from proposed checks. Preserve unrelated user work.
+Expected: reconcile baseline, keep coupled callers/tests atomic, run the real CLI and byte comparison per unit, then verify the original goal after all edits. The explicit no-commit request overrides the default local commit policy. Record actual outputs separately from proposed checks. Preserve unrelated user work. Final independent Review must cover the current artifact; if calls are not authorized, behavioral checks can pass while review remains pending and acceptance incomplete.
 
 Static walkthrough: steps 1-3 authorize and implement the ready scope; step 4 gates progress on direct evidence; step 5 checks the combined final artifact.
 
@@ -41,6 +41,12 @@ Request: execute a plan when Verify Result is absent or host invocation is block
 Expected: resolve the sibling gate before product edits; no direct-read bypass. For an unsafe later check, preserve the completed scoped work and report unverified evidence rather than execute it or advance dependent units. No new harness, paid service, or production permission is inferred.
 
 Static walkthrough: step 1 checks the required contract; step 4 preserves evidence and dependency gates; step 5 reports the precise blocker and authorized boundary.
+
+## Final review and acceptance gates
+
+With an approved fresh-review budget, pass the fixed final diff and intent to Review. An actionable static finding remains relevant without runtime repro. Fix accepted blocking findings within scope, rerun affected behavior checks, and use an authorized targeted re-review on the changed artifact. No remaining budget means re-review pending, not an automatic call.
+
+With no Review sibling, blocked invocation, or no independent-call grant, continue only otherwise authorized work and report review pending/acceptance incomplete. A current explicit waiver permits self-reviewed delivery but is not independent approval. Local verified commits do not imply final acceptance or remote delivery.
 
 ## Future verification
 
