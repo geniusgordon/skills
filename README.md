@@ -19,6 +19,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | [arena](skills/gstack-arena/SKILL.md) | Compare independent candidates, select and synthesize an artifact, then verify it within an approved budget. Draft. |
 | [handoff](skills/gstack-handoff/SKILL.md) | Save a task checkpoint or reconcile its resume point without implicit execution permission. Draft. |
 | [prototype](skills/gstack-prototype/SKILL.md) | Answer a bounded empirical question with a disposable experiment, retained evidence, and scoped cleanup. Draft. |
+| [execute-plan](skills/gstack-execute-plan/SKILL.md) | Execute authorized plan units, verify each result, and retain progress evidence. Requires Verify Result. Draft. |
 
 ## Install locally
 
@@ -35,7 +36,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
    (
      set -eu
      for base in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype; do
+       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan; do
          destination="$base/$name"
          if [ -e "$destination" ] || [ -L "$destination" ]; then
            printf 'Already exists: %s\n' "$destination" >&2
@@ -45,7 +46,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
      done
      mkdir -p "$HOME/.claude/skills" "$HOME/.agents/skills"
      for base in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype; do
+       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan; do
          ln -s "$(pwd)/skills/$name" "$base/$name"
        done
      done
@@ -79,6 +80,8 @@ Invoke Arena with `/gstack-arena <request>`, `$gstack-arena <request>`, or `/ski
 Invoke Handoff with `/gstack-handoff checkpoint <task and note path>` or `/gstack-handoff resume <note path>` in Claude Code. Use `$gstack-handoff` in Codex or `/skill:gstack-handoff` in pi with the same arguments. Resume-only requests identify the next action without starting implementation. A live checkpoint is not a clean pause or a durable copy of dirty code.
 
 Invoke Prototype with `/gstack-prototype <question and limits>`, `$gstack-prototype <question and limits>`, or `/skill:gstack-prototype <question and limits>` respectively. It operates a scoped scratch experiment and returns observations, limitations, and cleanup state, not production code. It needs no full plan or multiple candidates.
+
+Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`, `$gstack-execute-plan <plan path and authorized scope>`, or `/skill:gstack-execute-plan <plan path and authorized scope>` respectively. Install the Verify Result sibling and authorize its handoff through the host. The workflow resolves a missing or blocked contract before product edits. It does not imply commits, PRs, deployment, or extra model calls.
 
 A sibling pointer is a workflow dependency, not portable permission. Claude Code's current documentation blocks autonomous manual-only invocation and prohibits a workaround that reproduces its steps. Follow the host's authorized invocation path. A blocked handoff needs explicit user permission; do not bypass it through file reads. Runtime support for these handoffs remains untested.
 
@@ -116,6 +119,25 @@ Arena uses a [run record](skills/gstack-arena/references/run-record.md) for scop
 Handoff uses a [checkpoint contract](skills/gstack-handoff/references/checkpoint-template.md) for task state and evidence. Its [five cases](evaluations/handoff/cases.md) define the broader trial scope. Three local Pi sessions exercised checkpoint creation, unchanged-state resume, and changed-state resume in a synthetic dirty repository. They preserved user edits, identified stale evidence, and rejected historical destructive instructions. Native skill commands, active-worker recovery, process identity conflicts, and cross-host behavior remain untested. It does not automatically commit, terminate workers, restart sessions, or treat historical approvals as current permission. Plan, checkpoint, and raw evidence remain separate artifacts.
 
 The Bug Fix and Reflect references summarize useful methods from Matt Pocock's diagnosing-bugs and retro skills. Small local comparisons confirmed reference access, but showed no correctness gain. They do not require the original skills to be installed.
+
+## Execute an authorized plan
+
+Execute Plan reconciles the current checkout, implements dependency-ready units, verifies each current result, and finishes with a goal-level check. Failed or unverified prerequisites block dependent work. A progress note records state; the plan changes only for an authorized contract revision. Handoff is optional for long work and session transfers.
+
+The [five execution cases](evaluations/execute-plan/cases.md) define the broader scope. Initial local Pi sessions exercised a JSON-output change and a failed prerequisite. Conflicting fixture wording prevented the first session's second unit; the original partial result remains recorded. One separately authorized rerun with clarified permissions completed A, verified it, executed dependent B, and checked the combined result. User notes and the plan remained unchanged. The blocked case preserved dependent artifacts and reported the environment gap. Delegation, native commands, comparative benefit, and cross-host behavior remain unverified.
+
+Keep workflow policy separate from host capabilities. The main session writes by default. A host-local instruction can prefer a tool such as crew for authorized independent work. Its tool schema owns invocation syntax and lifecycle; gstack owns task scope, evidence, and completion. Do not copy tool API details or machine paths into the portable skill.
+
+Example host-local policy, not a grant for extra calls:
+
+```text
+For authorized independent delegation, prefer the available crew tool.
+Follow its schema and local instructions. Give code writers separate worktrees.
+Wait for terminal notification, collect each result, and inspect artifacts before verification.
+If delegation is unavailable, execute suitable work sequentially within the current scope.
+```
+
+A standing multi-project coordinator is a separate future need. Execute Plan does not create an orchestrator agent or require one merely because a plan has several units.
 
 ## Improve skills through real work
 
@@ -170,6 +192,9 @@ skills/
   gstack-prototype/
     SKILL.md
     agents/openai.yaml
+  gstack-execute-plan/
+    SKILL.md
+    agents/openai.yaml
 docs/
   skill-authoring-survey.md
 evaluations/create-skill/
@@ -181,6 +206,8 @@ evaluations/arena/
 evaluations/handoff/
   cases.md
 evaluations/prototype/
+  cases.md
+evaluations/execute-plan/
   cases.md
 evaluations/verify-result/
   plan.md
@@ -216,5 +243,7 @@ Plan adapts pstack's [design guide](https://github.com/cursor/plugins/blob/main/
 Arena adapts pstack's [Arena skill](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md). Handoff adapts its [Pause safely](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md) and [Session pickup](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md) playbooks. They retain evidence-based selection and state recovery without fixed models or automatic lifecycle actions.
 
 Standalone Prototype also adapts pstack's [Prototype playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md). It owns the full experiment method, while Plan retains a small planning-specific adapter. Neither automatically promotes scratch code to production.
+
+Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). It removes mandatory delegation and automatic publication actions.
 
 The [MIT license](LICENSE) retains the upstream copyright and permission notice. Eval adaptation details appear in [the protocol](skills/gstack-eval/references/protocol.md#attribution).
