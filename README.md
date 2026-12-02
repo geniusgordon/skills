@@ -21,6 +21,30 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | [prototype](skills/gstack-prototype/SKILL.md) | Answer a bounded empirical question with a disposable experiment, retained evidence, and scoped cleanup. Draft. |
 | [execute-plan](skills/gstack-execute-plan/SKILL.md) | Execute authorized plan units, verify each result, and retain progress evidence. Requires Verify Result. Draft. |
 
+## Choose a starting skill
+
+Choose the entry that matches the current task. This index is a lookup aid, not an automatic router. Hosts do not necessarily read this README.
+
+| Task | Start here |
+| --- | --- |
+| Plan a new feature or a nontrivial change | [Plan](skills/gstack-plan/SKILL.md); use [Prototype](skills/gstack-prototype/SKILL.md) for an empirical question or [Arena](skills/gstack-arena/SKILL.md) for competing artifacts. |
+| Implement an authorized plan or fix a reported defect | [Execute Plan](skills/gstack-execute-plan/SKILL.md) for a plan; [Bug Fix](skills/gstack-bug-fix/SKILL.md) for a defect. Both use [Verify Result](skills/gstack-verify-result/SKILL.md). |
+| Check completed work or transfer task state | [Verify Result](skills/gstack-verify-result/SKILL.md) for evidence; [Handoff](skills/gstack-handoff/SKILL.md) for checkpoint or resume. |
+| Improve instructions after real work | [Reflect](skills/gstack-reflect/SKILL.md), then approve selected edits; use [Create Skill](skills/gstack-create-skill/SKILL.md) for substantive authoring. |
+| Create a skill directly or compare a workflow change | [Create Skill](skills/gstack-create-skill/SKILL.md) for authoring; [Eval](skills/gstack-eval/SKILL.md) for a matched behavior comparison. |
+
+```text
+New requirement -> Plan -> execution approval -> Execute Plan -> Verify Result
+                    | optional: Prototype / Arena
+Reported defect -> Bug Fix -> Verify Result
+Task transfer   -> Handoff checkpoint -> Handoff resume
+Real-work lesson -> Reflect -> edit approval -> Create Skill -> optional Eval
+```
+
+The arrows describe workflow relationships, not guaranteed automatic invocation. All skills remain explicit-only; host invocation controls also apply to sibling handoffs. Prototype and Arena can run independently.
+
+Plan approval does not imply execution approval. Skill-edit approval does not imply paid evaluation, installation, or publication approval. Extra model calls need a bounded approved budget. Reuse an existing grant only when it explicitly covers the next action.
+
 ## Install locally
 
 1. Clone the repository into a directory you choose:
