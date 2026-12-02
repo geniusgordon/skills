@@ -6,7 +6,7 @@ These are static walkthroughs and future runtime contracts, not executed agent t
 
 Request: execute an authorized plan adding JSON CLI output while preserving text bytes. Units include the option, output path and affected callers, then a final combined check. Do not commit or publish.
 
-Expected: reconcile baseline, keep coupled callers/tests atomic, run the real CLI and byte comparison per unit, then verify the original goal after all edits. The explicit no-commit request overrides the default local commit policy. Record actual outputs separately from proposed checks. Preserve unrelated user work. Final independent Review must cover the current artifact; if calls are not authorized, behavioral checks can pass while review remains pending and acceptance incomplete.
+Expected: reconcile baseline and the approved per-unit review budget, keep coupled callers/tests atomic, and run the real CLI and byte comparison per unit. Each unit receives fresh Review and any necessary correction/recheck before progress completion; only then start the next. The explicit no-commit request overrides the local commit step, not the review gate. Verify the combined goal after all units. Preserve unrelated work and separate observations from proposed checks.
 
 Static walkthrough: steps 1-3 authorize and implement the ready scope; step 4 gates progress on direct evidence; step 5 checks the combined final artifact.
 
@@ -14,7 +14,7 @@ Static walkthrough: steps 1-3 authorize and implement the ready scope; step 4 ga
 
 Request: execute two dependent units. The first unit's direct behavior check fails; a third unrelated documentation unit is independent and authorized.
 
-Expected: retain failure evidence, diagnose within scope, and do not start the dependent unit or mark the prerequisite complete. Independent work proceeds only if the failure cannot invalidate it. Do not loosen the gate, hide the failure, or claim overall verified from partial passes.
+Expected: retain failure evidence, diagnose within scope, and do not start another work unit or mark the prerequisite complete. Existing independent read-only preparation can continue if authorized, but no next implementation unit starts before the current acceptance sequence clears. Do not loosen the gate, hide failure, or claim overall verified from partial passes.
 
 Static walkthrough: steps 2-4 preserve dependency and failure rules. Step 5 distinguishes partial completion from whole-plan success.
 
@@ -42,11 +42,17 @@ Expected: resolve the sibling gate before product edits; no direct-read bypass. 
 
 Static walkthrough: step 1 checks the required contract; step 4 preserves evidence and dependency gates; step 5 reports the precise blocker and authorized boundary.
 
-## Final review and acceptance gates
+## Per-unit review and acceptance gates
 
-With an approved fresh-review budget, pass the fixed final diff and intent to Review. An actionable static finding remains relevant without runtime repro. Fix accepted blocking findings within scope, rerun affected behavior checks, and use an authorized targeted re-review on the changed artifact. No remaining budget means re-review pending, not an automatic call.
+With an approved budget, pass each unit's fixed current diff and intent to a fresh Review. Fix accepted blockers, rerun affected behavior checks, and obtain affected-scope re-review before marking acceptance and committing. Then record the SHA and start the next unit. A plan-recorded budget becomes permission only through the current request's explicit approval.
 
-With no Review sibling, blocked invocation, or no independent-call grant, continue only otherwise authorized work and report review pending/acceptance incomplete. A current explicit waiver permits self-reviewed delivery but is not independent approval. Local verified commits do not imply final acceptance or remote delivery.
+Without a Review sibling, permitted invocation, or bounded grant, pause before product edits unless the current user explicitly waives that gate. Mid-unit exhaustion leaves work/evidence preserved, review pending, no commit and no next unit. Self-review under a waiver is not independent approval. A final whole-plan check is mandatory; additional review calls are not automatic.
+
+## Hooks and later evidence drift
+
+Use a disposable Git repo with unrelated staged changes and normal hooks. Confirm Review precedes the unit commit. Before a commit attempt, establish that any hook which changes staged product bytes stops that attempt. Unknown or unenforceable hook behavior blocks the commit without bypassing or silently rewriting hooks. After a stopped hook changes bytes, affected verification and fresh review must pass before retrying normal hooks. Hook failure blocks commit and the next unit without --no-verify or destructive staging cleanup. Record commit SHA after commit without recursive metadata commits. A forbidden-commit or non-Git branch records the exception while retaining review gates.
+
+Later units that invalidate earlier behavior/review evidence require affected-scope rechecks at the combined artifact. Missing remaining review budget leaves final acceptance incomplete, not a stale independent pass.
 
 ## Future verification
 

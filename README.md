@@ -19,7 +19,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | [arena](skills/gstack-arena/SKILL.md) | Compare independent candidates, select and synthesize an artifact, then verify it within an approved budget. Draft. |
 | [handoff](skills/gstack-handoff/SKILL.md) | Save a task checkpoint or reconcile its resume point without implicit execution permission. Draft. |
 | [prototype](skills/gstack-prototype/SKILL.md) | Answer a bounded empirical question with a disposable experiment, retained evidence, and scoped cleanup. Draft. |
-| [execute-plan](skills/gstack-execute-plan/SKILL.md) | Execute authorized units, verify behavior, and obtain final Review acceptance. Requires Verify Result; Review can remain pending. Draft. |
+| [execute-plan](skills/gstack-execute-plan/SKILL.md) | Implement, verify, review, record, and commit each authorized unit before the next. Requires permitted Verify Result and Review. Draft. |
 | [review](skills/gstack-review/SKILL.md) | Report actionable defects in a fixed change and connected code, with reproduced or source-supported evidence. No automatic fixes. Draft. |
 
 ## Choose a starting skill
@@ -106,7 +106,7 @@ Invoke Handoff with `/gstack-handoff checkpoint <task and note path>` or `/gstac
 
 Invoke Prototype with `/gstack-prototype <question and limits>`, `$gstack-prototype <question and limits>`, or `/skill:gstack-prototype <question and limits>` respectively. It operates a scoped scratch experiment and returns observations, limitations, and cleanup state, not production code. It needs no full plan or multiple candidates.
 
-Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`, `$gstack-execute-plan <plan path and authorized scope>`, or `/skill:gstack-execute-plan <plan path and authorized scope>` respectively. Install the Verify Result sibling and authorize its handoff through the host. The workflow resolves a missing or blocked contract before product edits. It defaults to scoped local commits after complete units pass, unless the current request, project, or host forbids commits. Push, PR creation, deployment, and extra model calls still need authorization.
+Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`, `$gstack-execute-plan <plan path and authorized scope>`, or `/skill:gstack-execute-plan <plan path and authorized scope>` respectively. Install the Verify Result sibling and authorize its handoff through the host. The workflow resolves a missing or blocked contract before product edits. It defaults to scoped local commits only after each unit passes behavior checks and fresh Review, unless commits are forbidden or the current user explicitly waives the review gate. Resolve the per-unit reviewer budget and invocation permission before product edits. Push, PR creation, deployment, and extra model calls still need authorization.
 
 Invoke Review with `/gstack-review <scope and intent>`, `$gstack-review <scope and intent>`, or `/skill:gstack-review <scope and intent>` respectively. Name the base/range or artifact. It inspects connected behavior and reports reproduced findings, source-supported findings, and unresolved risks separately; it does not apply fixes. Extra reviewer calls need an approved budget.
 
@@ -149,11 +149,20 @@ The Bug Fix and Reflect references summarize useful methods from Matt Pocock's d
 
 ## Execute an authorized plan
 
-Execute Plan reconciles the current checkout, implements dependency-ready units, verifies each current result, and finishes with a goal-level check. Failed or unverified prerequisites block dependent work. Only reviewed unit paths/hunks enter local commits; unrelated staged edits stay out, and normal hooks must pass. No automatic amend or history rewrite occurs. A progress note records state; the plan changes only for an authorized contract revision. Handoff is optional for long work and session transfers.
+Execute Plan uses this default sequence for each complete work unit: implement, verify behavior, fresh nonauthor Review, resolve blockers and recheck, update progress, then scoped local commit. Only then does the next unit start. Coupled caller/test changes form one unit, not separate reviews for every checkbox. The final goal-level check still verifies the combined result. Only reviewed unit paths/hunks enter local commits; unrelated staged edits stay out, and normal hooks must pass. Hooks that change staged product bytes must stop the commit attempt, allowing affected verification and Review before a normal retry. If this behavior cannot be established, pause before commit; never bypass or silently rewrite hooks. No automatic amend or history rewrite occurs. Record the resulting SHA after the commit without an endless metadata-only commit cycle. Handoff remains optional for long work and session transfers.
 
 The [five execution cases](evaluations/execute-plan/cases.md) define the broader scope. Initial local Pi sessions exercised a JSON-output change and a failed prerequisite. Conflicting fixture wording prevented the first session's second unit; the original partial result remains recorded. One separately authorized rerun with clarified permissions completed A, verified it, executed dependent B, and checked the combined result. User notes and the plan remained unchanged. The blocked case preserved dependent artifacts and reported the environment gap. Delegation, native commands, comparative benefit, and cross-host behavior remain unverified.
 
-Final acceptance defaults to one fresh nonauthor reviewer using Review. Resolve its permitted invocation and call/re-review budget at preflight. Missing Review, blocked invocation, or absent budget leaves review pending and acceptance incomplete; it does not silently launch calls or invalidate separately passing behavioral checks. The current user can explicitly waive independent review, with self-review disclosed. Fix accepted blockers within scope, rerun affected checks, and re-review the changed artifact before closing the gate. Scoped local commits still follow the existing policy and do not themselves establish acceptance.
+Review defaults to one fresh nonauthor reviewer per unit. The current request can approve the bounded initial-review and re-review budget written in the plan; the plan alone grants no calls. Resolve missing limits once at preflight. Missing permission or capability pauses product edits unless the user explicitly waives the affected gate. A mid-unit exhausted grant leaves review pending: no commit and no next unit. Self-review under an explicit waiver is not independent approval. Later edits that invalidate earlier review require affected-scope checks and review. A final whole-plan review is additional only when required or when combined changes escape existing coverage, not an automatic extra call.
+
+Short request after the plan records its budget:
+
+```text
+/skill:gstack-execute-plan docs/plans/feature.md
+Execute all units. I approve the review budget recorded in this plan. Do not push.
+```
+
+The per-unit review-before-commit order is a new instruction contract. Earlier smoke covered behavior checks, sequential units, and final-review pending states; it does not validate the new order or its hook/re-review branches.
 
 Review's [five cases](evaluations/review/cases.md) cover actual repros, static security evidence, unrelated noise, incomplete ranges, and changed-head follow-up. Three local Pi sessions reproduced an injected retry defect without edits, kept Execute Plan acceptance incomplete without reviewer-call permission, and independently reviewed the resulting CLI artifact with no findings. The reviewer reran both CLI modes and preserved files. Executor-side acceptance closure after receiving that report, static-only findings, correction/re-review loops, native commands, and cross-host behavior remain untested. Earlier Execute Plan smoke predates this final-review gate.
 

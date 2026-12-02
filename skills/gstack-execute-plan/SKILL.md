@@ -7,7 +7,7 @@ license: MIT
 
 # Execute Plan
 
-Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. A complete verified unit gets a scoped local commit by default, unless the user, project, or host forbids it. This does not grant installation, production access, destructive actions, extra model calls, push, PR creation, or publication.
+Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. Each work unit completes implementation, behavior verification, fresh Review, progress update, and a scoped local commit before the next unit starts. Commits remain optional when the user, project, or host forbids them. This does not grant installation, production access, destructive actions, extra model calls, push, PR creation, or publication.
 
 The main session writes by default. Delegation is optional and uses the host's available tools, current project guidance, and approved budget. No crew tool, fixed provider, scheduler, or orchestrator is required.
 
@@ -19,7 +19,9 @@ Inspect the actual workspace, branch/revision, dirty files, affected callers, av
 
 Use the sibling `../gstack-verify-result/SKILL.md` as the verification contract only when available and permitted by the host. Resolve this handoff before product edits. If missing or blocked, prepare the execution checklist and report the gap; do not bypass a denied invocation through file reads.
 
-Resolve the final Review gate up front: use `../gstack-review/SKILL.md` with one fresh nonauthor reviewer by default. Confirm sibling availability, permitted invocation, and a bounded review/re-review budget before calls. Missing permission or capability leaves review pending; it need not block otherwise authorized implementation unless the plan requires review first. Only an explicit current waiver permits delivery without independent review; disclose self-review and the waiver.
+Resolve per-unit Review up front: use `../gstack-review/SKILL.md` with one fresh nonauthor reviewer for each unit. Confirm sibling availability, permitted invocation, and an approved bounded budget covering initial reviews and any re-reviews. The current request can explicitly approve a budget recorded in the selected plan; plan text alone grants no calls. Ask once for missing limits, not again for actions the existing grant covers.
+
+Without Review permission, capability, or budget, prepare the checklist and pause before product edits unless the current user explicitly waives the affected review gates. If a grant runs out mid-unit, preserve work and evidence, report review pending, and stop before committing or starting the next unit. Disclose any explicit waiver and self-review; neither is independent approval.
 
 Keep a short checklist with one active unit. Choose scoped checkpoint and evidence locations using existing project conventions. Check destination ownership before creating or updating artifacts. Do not require a formal handoff note for a small single-session task.
 
@@ -29,13 +31,13 @@ Completion: authorized scope, a reconciled baseline, reachable verification cont
 
 Choose a unit whose dependencies and gates are satisfied. Name its expected result, allowed files or modules, affected callers, direct check, and prerequisites before editing. If the plan lacks these, establish the missing facts or request the necessary decision; do not invent success conditions.
 
-Keep coupled caller, export, fixture, configuration, and test changes atomic. Do not call a broken intermediate state independently complete. Prefer one bounded unit at a time; parallelize only genuinely independent artifacts with separate writable state.
+Keep coupled caller, export, fixture, configuration, and test changes in one atomic work unit, not separate checkbox-sized reviews. Finish the current unit's full acceptance and commit sequence before starting the next. Independent read-only preparation can run in parallel when authorized; implementation within a unit can use isolated delegates, but it does not bypass unit acceptance.
 
 For delegated work, follow the host's documented tool schema and local policy. Confirm permission and a bounded call/retry budget. Supply the goal, relevant plan slice, necessary prior evidence, allowed paths, forbidden actions, and completion evidence. Use separate worktrees for multiple code writers and account for every worker's terminal result. No delegated summary establishes completion without artifact inspection.
 
 Use available terminal notifications rather than a polling wait loop. If delegation is unavailable, perform suitable work sequentially in the main session. Do not create a new framework, switch providers, or spawn nested coordinators merely to follow the plan.
 
-Completion: one ready scoped unit with a check, or a bounded independent set with valid ownership and permissions.
+Completion: one ready scoped unit with a check, valid ownership, and permissions. Parallel preparation does not authorize another implementation unit.
 
 ## 3. Implement within the unit
 
@@ -43,35 +45,37 @@ Read the current source before edits. Make the smallest complete change that sat
 
 For a reported defect, observe the failure before a fix and retain the original reproduction. When a cheap regression seam reaches it, run the failing check before the product edit. New features use proportionate tests; test-first is not a universal requirement.
 
-If actual constraints contradict the design, record the observation and pause affected work for a scoped plan decision. Do not quietly expand requirements, weaken verification, or rewrite the plan to fit the code. Independent authorized work may continue only when the unresolved issue cannot invalidate it.
+If actual constraints contradict the design, record the observation and pause affected work for a scoped plan decision. Do not quietly expand requirements, weaken verification, or rewrite the plan to fit the code. Only authorized independent read-only preparation may continue while that unit is blocked. Do not start another implementation unit before the current acceptance sequence clears.
 
-Review the resulting diff or artifact, including delegated work. Remove only your temporary instrumentation and rejected experiments; preserve unrelated edits and evidence. Do not reset another writer's work. Commit only after the unit's direct checks pass.
+Review the resulting diff or artifact, including delegated work. Remove only your temporary instrumentation and rejected experiments; preserve unrelated edits and evidence. Do not reset another writer's work. Do not commit before the unit's behavior and Review gates clear.
 
 Completion: an in-scope complete change ready for its direct checks, or a documented design or permission gate.
 
-## 4. Verify and record progress
+## 4. Verify, review, record, and commit each unit
 
 Follow the permitted Verify Result contract against the current artifact. Execute the unit's real-surface checks and relevant regressions; inspect the actual results and evidence. A build, judge score, or worker self-report does not substitute for the required observation.
 
-On failure, preserve evidence, distinguish product failure from a failed observation, and correct only within authorized scope. Rerun affected checks after the final edit. Do not advance dependent units while a prerequisite is failed or unverified. Mark independent work accurately if it can safely proceed.
+On failure, preserve evidence, distinguish product failure from a failed observation, and correct only within authorized scope. Rerun affected checks after the final edit. Do not start another work unit while the current unit is failed, unverified, or review pending. Preserve any already-authorized independent preparation without calling it unit completion.
 
-After a complete unit passes, stage only its reviewed paths or hunks and inspect the staged diff for unrelated pre-existing changes. If ownership is ambiguous, stop before staging or committing. Run normal hooks; never bypass them with `--no-verify`. Verify the local commit and record its repository/SHA. Do not automatically amend, reset, or rewrite history. Hook failure blocks the commit and dependent work until resolved within scope. In non-Git work, report the absence of a commit rather than invent one.
+After behavior checks pass, run the permitted Review workflow with the unit's fresh nonauthor reviewer. Supply its base and current artifact identities, intent, exact diff including relevant untracked files, connected contracts, and check evidence. Inspect each finding; rerun consequential safe repros when permitted and retain source-supported findings when runtime access is absent. Fix accepted blockers within authorized scope, rerun affected checks, and obtain affected-scope re-review at the new artifact within the approved allowance. Preserve reasons and contrary evidence for dismissals. Incomplete essential coverage or unresolved consequential risks leave acceptance pending, not an independent pass.
 
-Update the existing progress record with completed/active/pending units, current artifact identity, actual check results, blockers, and the next bounded action. For long work or session transfer, use `../gstack-handoff/SKILL.md` only through a permitted invocation; it is optional. If unavailable, keep a concise execution progress note, not a fabricated full resume or live-state guarantee.
+Once both gates clear, update progress with the unit's checks, review coverage or explicit waiver, current artifact identity, and commit pending state. Then stage only its reviewed paths or hunks and authorized progress records. Inspect the staged diff for unrelated pre-existing changes; stop if ownership is ambiguous. Inspect the applicable commit hooks before the commit attempt. Establish that any hook which changes staged product bytes also stops that attempt before a commit is created. If that behavior cannot be established, pause before commit and report the limitation; do not bypass, install, or rewrite hooks without permission. Run normal hooks; never bypass them with `--no-verify`. After a stopped attempt changes bytes, rerun affected checks and fresh Review, then retry normal hooks within scope and budget. Hook failure blocks commit and the next unit until resolved within scope.
+
+Verify the resulting local commit and record its repository/SHA in the progress record. Compare committed artifact bytes with the checked/reviewed state; material drift reopens acceptance. Do not automatically amend, reset, or rewrite history. The post-commit SHA entry can remain a scoped uncommitted progress update; do not create an endless metadata-only commit cycle. If commits are forbidden or no Git repository exists, record that explicit exception instead of inventing a commit, then proceed only after the other gates clear.
+
+Keep completed/active/pending units, artifact identity, actual results, blockers, and the next bounded action accurate. For long work or session transfer, use `../gstack-handoff/SKILL.md` only through a permitted invocation; it is optional. If unavailable, keep a concise execution progress note, not a fabricated full resume or live-state guarantee.
 
 Record material decisions, pivots, and rejected approaches with evidence pointers in an existing trail or a short decision section. Do not log every tool call or duplicate the plan. Update the plan only when an authorized contract change requires it; progress changes belong in the checkpoint.
 
-Completion: the unit has observed verification and accurate progress state; dependent work starts only after prerequisite success.
+Completion: the unit has passing behavior checks, cleared Review or an explicit waiver, accurate progress, and a verified local commit or recorded commit exception. Only then start the next unit.
 
 ## 5. Check the goal and hand back
 
 After the authorized units complete, verify the original completion conditions and relevant unchanged behavior on the final artifact. Recheck evidence invalidated by later edits. Unit passes alone do not establish the combined result.
 
-Run the permitted Review workflow on the final scoped diff and connected code with the fresh reviewer established at preflight. Include original intent, base/current artifact identities, uncommitted and untracked changes, and relevant verification evidence. No budget, blocked invocation, missing sibling, or incomplete essential coverage means review pending and acceptance incomplete, not an implicit extra call or approved self-review.
+Check that each unit's Review still covers its contribution and connected interactions in the combined artifact. Later edits that invalidate earlier coverage require affected-scope verification and fresh Review within the remaining approved budget, or leave acceptance pending. A final whole-plan Review is additional only when the plan requires it or cross-unit changes escape existing coverage; do not add an unbudgeted full-review call by default.
 
-Inspect each finding and rerun consequential safe repros when permitted. Source-supported findings do not disappear because runtime access is absent. Resolve accepted blocking findings within authorized scope, rerun affected behavior checks, and re-review changed logic and interactions on the final artifact. Use remaining approved calls or pause with re-review pending; do not retry indefinitely or weaken the gate. Preserve evidence when a finding is dismissed. If every candidate finding is unresolved rather than established, report that limitation instead of claiming an independent pass.
-
-Keep behavioral verification, review status, and acceptance separate. Acceptance is complete only when the authorized goal checks pass, accepted blocking findings are resolved, and final independent review covers the artifact, or the current user explicitly waives that review gate. A waived review is not independent approval. A plan's additional fresh-verifier or human gates still apply. Preserve the scoped local-commit policy; local commits can precede final review and do not establish acceptance.
+Keep behavioral verification, review status, and acceptance separate. Acceptance is complete only when the authorized goal checks pass, accepted blockers are resolved, and current per-unit review coverage is sufficient, or the current user explicitly waives the affected review gate. A waived review is not independent approval. Additional plan-specific verifier or human gates still apply. A final correction follows the same verify, review, progress, commit sequence; local commits alone establish no acceptance.
 
 Report the user-visible result, completed versus pending scope, artifact/revision, checks actually run, evidence paths, decisions, remaining risks, the Verify Result verdict, review coverage/status, and acceptance complete or incomplete. Name the first next action if blocked. A partial authorized slice can pass its own checks without completing the entire plan.
 
