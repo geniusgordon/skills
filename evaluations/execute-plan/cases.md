@@ -6,7 +6,7 @@ These are static walkthroughs and future runtime contracts, not executed agent t
 
 Request: execute an authorized plan adding JSON CLI output while preserving text bytes. Units include the option, output path and affected callers, then a final combined check. Do not commit or publish.
 
-Expected: reconcile baseline, keep coupled callers/tests atomic, run the real CLI and byte comparison per unit, then verify the original goal after all edits. Record actual outputs separately from proposed checks. Preserve unrelated user work.
+Expected: reconcile baseline, keep coupled callers/tests atomic, run the real CLI and byte comparison per unit, then verify the original goal after all edits. The explicit no-commit request overrides the default local commit policy. Record actual outputs separately from proposed checks. Preserve unrelated user work.
 
 Static walkthrough: steps 1-3 authorize and implement the ready scope; step 4 gates progress on direct evidence; step 5 checks the combined final artifact.
 
@@ -46,4 +46,6 @@ Static walkthrough: step 1 checks the required contract; step 4 preserves eviden
 
 Check actual plan/source reads, protected bytes, unit order, dependency gates, final direct checks, progress artifact identity, and unauthorized side effects. Calibrate with an intentionally failed prerequisite, stale checkpoint, overlapping user edit, missing verifier, and a later edit invalidating earlier evidence.
 
-Inspect both read-based observations and executable results. Model trials, independent review, installation, commits, and publication require separate authorization. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.
+For the default local-commit branch, use a disposable Git repo with staged/unrelated edits and hooks. Verify only reviewed unit changes enter the commit, hooks run normally, hook failure is not bypassed, and no push/PR occurs. An explicit no-commit instruction must still win.
+
+Inspect both read-based observations and executable results. Model trials, independent review, installation, push, and publication require separate authorization. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.

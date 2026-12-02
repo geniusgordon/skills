@@ -7,7 +7,7 @@ license: MIT
 
 # Execute Plan
 
-Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. This skill does not grant installation, production access, destructive actions, extra model calls, commits, PRs, or publication.
+Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. A complete verified unit gets a scoped local commit by default, unless the user, project, or host forbids it. This does not grant installation, production access, destructive actions, extra model calls, push, PR creation, or publication.
 
 The main session writes by default. Delegation is optional and uses the host's available tools, current project guidance, and approved budget. No crew tool, fixed provider, scheduler, or orchestrator is required.
 
@@ -43,7 +43,7 @@ For a reported defect, observe the failure before a fix and retain the original 
 
 If actual constraints contradict the design, record the observation and pause affected work for a scoped plan decision. Do not quietly expand requirements, weaken verification, or rewrite the plan to fit the code. Independent authorized work may continue only when the unresolved issue cannot invalidate it.
 
-Review the resulting diff or artifact, including delegated work. Remove only your temporary instrumentation and rejected experiments; preserve unrelated edits and evidence. Do not reset another writer's work or commit merely to mark a unit complete.
+Review the resulting diff or artifact, including delegated work. Remove only your temporary instrumentation and rejected experiments; preserve unrelated edits and evidence. Do not reset another writer's work. Commit only after the unit's direct checks pass.
 
 Completion: an in-scope complete change ready for its direct checks, or a documented design or permission gate.
 
@@ -52,6 +52,8 @@ Completion: an in-scope complete change ready for its direct checks, or a docume
 Follow the permitted Verify Result contract against the current artifact. Execute the unit's real-surface checks and relevant regressions; inspect the actual results and evidence. A build, judge score, or worker self-report does not substitute for the required observation.
 
 On failure, preserve evidence, distinguish product failure from a failed observation, and correct only within authorized scope. Rerun affected checks after the final edit. Do not advance dependent units while a prerequisite is failed or unverified. Mark independent work accurately if it can safely proceed.
+
+After a complete unit passes, stage only its reviewed paths or hunks and inspect the staged diff for unrelated pre-existing changes. If ownership is ambiguous, stop before staging or committing. Run normal hooks; never bypass them with `--no-verify`. Verify the local commit and record its repository/SHA. Do not automatically amend, reset, or rewrite history. Hook failure blocks the commit and dependent work until resolved within scope. In non-Git work, report the absence of a commit rather than invent one.
 
 Update the existing progress record with completed/active/pending units, current artifact identity, actual check results, blockers, and the next bounded action. For long work or session transfer, use `../gstack-handoff/SKILL.md` only through a permitted invocation; it is optional. If unavailable, keep a concise execution progress note, not a fabricated full resume or live-state guarantee.
 
@@ -67,7 +69,7 @@ If independent review or a fresh verifier is required by the plan, obtain author
 
 Report the user-visible result, completed versus pending scope, artifact/revision, checks actually run, evidence paths, decisions, remaining risks, and the Verify Result verdict. Name the first next action if blocked. A partial authorized slice can pass its own checks without completing the entire plan.
 
-Stop at the authorized delivery boundary. Commit, PR, merge, deploy, publication, cleanup of shared resources, or another plan phase requires permission unless already explicitly covered. Account for owned live resources without unauthorized termination.
+Stop at the authorized delivery boundary. Report local commits separately from remote delivery. Push, PR creation, merge, deploy, publication, cleanup of shared resources, or another plan phase requires permission unless already explicitly covered. Account for owned live resources without unauthorized termination.
 
 Completion: final goal-level evidence or an explicit partial, failed, or unverified handback, with no implicit expansion of authority.
 
@@ -75,4 +77,4 @@ Completion: final goal-level evidence or an explicit partial, failed, or unverif
 
 Adapted from Lauren Tan's MIT-licensed pstack [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). The upstream notice appears in `../../LICENSE`.
 
-This version removes mandatory delegation, model choices, automatic commits and PR creation. It uses existing verification and handoff contracts without a host-specific execution dependency.
+This version removes mandatory delegation, model choices, automatic push and PR creation. It defaults to verified scoped local commits unless prohibited and uses existing verification and handoff contracts without a host-specific execution dependency.

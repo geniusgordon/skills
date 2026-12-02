@@ -105,7 +105,7 @@ Invoke Handoff with `/gstack-handoff checkpoint <task and note path>` or `/gstac
 
 Invoke Prototype with `/gstack-prototype <question and limits>`, `$gstack-prototype <question and limits>`, or `/skill:gstack-prototype <question and limits>` respectively. It operates a scoped scratch experiment and returns observations, limitations, and cleanup state, not production code. It needs no full plan or multiple candidates.
 
-Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`, `$gstack-execute-plan <plan path and authorized scope>`, or `/skill:gstack-execute-plan <plan path and authorized scope>` respectively. Install the Verify Result sibling and authorize its handoff through the host. The workflow resolves a missing or blocked contract before product edits. It does not imply commits, PRs, deployment, or extra model calls.
+Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`, `$gstack-execute-plan <plan path and authorized scope>`, or `/skill:gstack-execute-plan <plan path and authorized scope>` respectively. Install the Verify Result sibling and authorize its handoff through the host. The workflow resolves a missing or blocked contract before product edits. It defaults to scoped local commits after complete units pass, unless the current request, project, or host forbids commits. Push, PR creation, deployment, and extra model calls still need authorization.
 
 A sibling pointer is a workflow dependency, not portable permission. Claude Code's current documentation blocks autonomous manual-only invocation and prohibits a workaround that reproduces its steps. Follow the host's authorized invocation path. A blocked handoff needs explicit user permission; do not bypass it through file reads. Runtime support for these handoffs remains untested.
 
@@ -146,7 +146,7 @@ The Bug Fix and Reflect references summarize useful methods from Matt Pocock's d
 
 ## Execute an authorized plan
 
-Execute Plan reconciles the current checkout, implements dependency-ready units, verifies each current result, and finishes with a goal-level check. Failed or unverified prerequisites block dependent work. A progress note records state; the plan changes only for an authorized contract revision. Handoff is optional for long work and session transfers.
+Execute Plan reconciles the current checkout, implements dependency-ready units, verifies each current result, and finishes with a goal-level check. Failed or unverified prerequisites block dependent work. Only reviewed unit paths/hunks enter local commits; unrelated staged edits stay out, and normal hooks must pass. No automatic amend or history rewrite occurs. A progress note records state; the plan changes only for an authorized contract revision. Handoff is optional for long work and session transfers.
 
 The [five execution cases](evaluations/execute-plan/cases.md) define the broader scope. Initial local Pi sessions exercised a JSON-output change and a failed prerequisite. Conflicting fixture wording prevented the first session's second unit; the original partial result remains recorded. One separately authorized rerun with clarified permissions completed A, verified it, executed dependent B, and checked the combined result. User notes and the plan remained unchanged. The blocked case preserved dependent artifacts and reported the environment gap. Delegation, native commands, comparative benefit, and cross-host behavior remain unverified.
 
@@ -268,6 +268,6 @@ Arena adapts pstack's [Arena skill](https://github.com/cursor/plugins/blob/main/
 
 Standalone Prototype also adapts pstack's [Prototype playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md). It owns the full experiment method, while Plan retains a small planning-specific adapter. Neither automatically promotes scratch code to production.
 
-Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). It removes mandatory delegation and automatic publication actions.
+Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). It removes mandatory delegation and automatic push/PR actions. Scoped local commits default to enabled unless prohibited. The earlier runtime smoke explicitly prohibited commits; the new default-commit branch remains untested.
 
 The [MIT license](LICENSE) retains the upstream copyright and permission notice. Eval adaptation details appear in [the protocol](skills/gstack-eval/references/protocol.md#attribution).
