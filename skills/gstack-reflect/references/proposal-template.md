@@ -17,7 +17,7 @@ For each item:
 4. Destination: canonical file and section; note any symlink resolution.
 5. Proposed change: exact replacement or small diff.
 
-Then state the expected benefit, affected workflows, relevant check, and confidence. A single incident supports a scoped hypothesis, not proven general benefit.
+Then state the expected benefit, behavior changes, affected workflows (including sibling workflows), relevant check, and confidence. A single incident supports a scoped hypothesis, not proven general benefit.
 
 ## Rejected
 

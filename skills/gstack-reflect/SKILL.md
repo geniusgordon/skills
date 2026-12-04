@@ -55,7 +55,7 @@ Completion: every retained lesson has one justified destination and no known dup
 
 Read `references/proposal-template.md`. Report Accepted, Rejected, and Backlog. Accepted means ready for approval, not approved or proven effective. Put the most useful changes first. Keep all relevant proposals available; show at most five per group initially.
 
-For each Accepted item, show the evidence, exact canonical destination and section, proposed replacement or diff, expected benefit, and a way to check it. Flag behavior changes and affected sibling workflows.
+For each Accepted item, complete the template's fields, including behavior changes and affected sibling workflows.
 
 Resolve installed symlinks to the source checkout. Never edit generated copies or plugin caches. If the authoritative source or write access is unclear, report the blocker before changes.
 

@@ -279,9 +279,9 @@ Prerequisites: Python 3.10 or later, Ruby with its standard-library YAML/JSON su
 
 The suite validates collection metadata, explicit-only declarations, literal local references, plain dashes, and the README installer under temporary HOME directories. Negative fixtures cover malformed metadata, automatic targets outside the collection, missing references, and installation conflicts. No real personal skill directory is modified.
 
-Reference checks support inline Markdown links and literal code-span `.md` or `/LICENSE` paths in `SKILL.md`, resolved relative to the containing file. They do not validate anchors, external URLs, reference-style Markdown, arbitrary command paths, or installed single-skill packaging. Policy checks validate declarations, not host runtime enforcement.
+Reference checks support inline Markdown links in all checked files and literal code-span `.md` or `/LICENSE` paths in skill Markdown files, including references. Paths resolve relative to the containing file. They do not validate anchors, external URLs, reference-style Markdown, arbitrary command paths, or installed single-skill packaging. Policy checks validate declarations, not host runtime enforcement.
 
-These tests do not establish workflow order, authorization, evidence truth, review independence, or behavioral benefit. No CI job runs them automatically yet. Skill instructions remain unchanged; no prose is deleted on the strength of these checks.
+These tests do not establish workflow order, authorization, evidence truth, review independence, or behavioral benefit. No CI job runs them automatically yet. These checks do not justify removal of runtime or security guardrails.
 
 ## Scope
 

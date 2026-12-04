@@ -57,11 +57,11 @@ def skill_errors(directory, *, collection=False):
     return errors
 
 
-def reference_errors(path):
+def reference_errors(path, *, code_spans=True):
     text = path.read_text()
-    # shortcut: inline Markdown links and literal code-span .md paths only; use a Markdown parser if the repo adopts richer link syntax.
+    # shortcut: inline Markdown links and literal code-span .md or /LICENSE paths only; use a Markdown parser if the repo adopts richer link syntax.
     targets = re.findall(r"\]\(([^\s)]+)\)", text)
-    if path.name == "SKILL.md":
+    if code_spans:
         targets += re.findall(r"`([^`\s<>]*(?:\.md|/LICENSE))`", text)
     errors = []
     for target in targets:
@@ -101,7 +101,7 @@ class StructureTests(unittest.TestCase):
         paths += sorted((ROOT / "evaluations").glob("*/cases.md"))
         for path in paths:
             with self.subTest(path=path.relative_to(ROOT)):
-                self.assertEqual([], reference_errors(path))
+                self.assertEqual([], reference_errors(path, code_spans=path.is_relative_to(ROOT / "skills")))
                 self.assertNotIn("\u2014", path.read_text())
 
     def test_metadata_negative_fixtures_and_automatic_target(self):
@@ -154,6 +154,33 @@ class StructureTests(unittest.TestCase):
             (root / "space file.md").write_text("Content")
             skill.write_text("[Local](space%20file.md)")
             self.assertEqual([], reference_errors(skill))
+            readme = root / "README.md"
+            readme.write_text("Use `SKILL.md` with `.md` and `/LICENSE` paths.")
+            self.assertEqual([], reference_errors(readme, code_spans=False))
+            readme.write_text("[Missing](missing.md)")
+            self.assertEqual(1, len(reference_errors(readme, code_spans=False)))
+
+    def test_reference_document_code_spans(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reference = root / "skills/example/references/protocol.md"
+            reference.parent.mkdir(parents=True)
+            license_path = root / "LICENSE"
+            notes = reference.parent / "notes.md"
+            license_path.write_text("License")
+            notes.write_text("# Notes\n")
+            reference.write_text("Read `../../../LICENSE` and `notes.md`.")
+            self.assertEqual([], reference_errors(reference))
+            for target in (license_path, notes):
+                with self.subTest(target=target.name):
+                    content = target.read_text()
+                    target.unlink()
+                    self.assertEqual(1, len(reference_errors(reference)))
+                    target.symlink_to(root / "absent")
+                    self.assertEqual(1, len(reference_errors(reference)))
+                    target.unlink()
+                    target.write_text(content)
+                    self.assertEqual([], reference_errors(reference))
 
     def test_installer_success_repeat_and_conflicts(self):
         block = installer_block((ROOT / "README.md").read_text())

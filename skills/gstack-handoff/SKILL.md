@@ -37,7 +37,7 @@ Completion: an observed task snapshot with progress, evidence, volatile state, a
 
 ## 3A. Save and check the checkpoint
 
-Write the five field groups from the template with concrete facts. Mark unknown or unavailable fields explicitly. Link existing decision trails instead of duplicating them. Include the observation time and one next action with preconditions.
+Write the checkpoint using the five-section contract in `references/checkpoint-template.md`.
 
 Use one writer for the note. If another writer can update it, resolve ownership before replacement. Read the saved content back and check its references. Distinguish intentionally missing evidence from a mistaken path; neither supports a verified completion claim.
 
