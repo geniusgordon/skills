@@ -267,6 +267,22 @@ The [verify-result comparison plan](evaluations/verify-result/plan.md) uses loca
 
 The [Bug Fix comparison plan](evaluations/bug-fix/plan.md) adds a calibrated lost-response/retry case. Run `python3 evaluations/bug-fix/calibrate.py` to check the fixture. No agent behavior comparison has run for Bug Fix.
 
+## Repository checks
+
+Run the tracked structural tests from the repository root:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+```
+
+Prerequisites: Python 3.10 or later, Ruby with its standard-library YAML/JSON support, and a POSIX `sh`. No extra Python packages are required. Missing prerequisites fail the suite rather than silently skip checks.
+
+The suite validates collection metadata, explicit-only declarations, literal local references, plain dashes, and the README installer under temporary HOME directories. Negative fixtures cover malformed metadata, automatic targets outside the collection, missing references, and installation conflicts. No real personal skill directory is modified.
+
+Reference checks support inline Markdown links and literal code-span `.md` or `/LICENSE` paths in `SKILL.md`, resolved relative to the containing file. They do not validate anchors, external URLs, reference-style Markdown, arbitrary command paths, or installed single-skill packaging. Policy checks validate declarations, not host runtime enforcement.
+
+These tests do not establish workflow order, authorization, evidence truth, review independence, or behavioral benefit. No CI job runs them automatically yet. Skill instructions remain unchanged; no prose is deleted on the strength of these checks.
+
 ## Scope
 
 This repository contains instructions, not an execution harness. It does not configure authentication, bypass permissions, or provide an automatic model-routing layer.

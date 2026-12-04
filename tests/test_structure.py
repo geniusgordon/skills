@@ -1,0 +1,197 @@
+"""Repository structure checks, not skill behavior or host-policy enforcement."""
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from urllib.parse import unquote, urlsplit
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def parse_yaml(text):
+    result = subprocess.run(
+        ["ruby", "-r", "yaml", "-r", "json", "-e",
+         "puts JSON.generate(YAML.safe_load(STDIN.read))"],
+        input=text, capture_output=True, text=True, timeout=10,
+    )
+    if result.returncode:
+        raise ValueError(result.stderr.strip())
+    return json.loads(result.stdout)
+
+
+def skill_errors(directory, *, collection=False):
+    errors = []
+    try:
+        body = (directory / "SKILL.md").read_text()
+        match = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", body, re.S)
+        if match is None:
+            raise ValueError("missing YAML frontmatter delimiters")
+        metadata = parse_yaml(match[1])
+        if not isinstance(metadata, dict):
+            raise ValueError("frontmatter must be a mapping")
+    except (ValueError, OSError) as error:
+        return [f"{directory}: {error}"]
+    name = metadata.get("name")
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+        errors.append("name must contain 1-64 lowercase letters, digits, or single hyphens")
+    elif name != directory.name:
+        errors.append("name must match its directory")
+    description = metadata.get("description")
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        errors.append("description must contain 1-1024 characters and not be blank")
+    if collection:
+        if metadata.get("disable-model-invocation") is not True:
+            errors.append("gstack collection skills must declare explicit-only invocation")
+        try:
+            policy = parse_yaml((directory / "agents/openai.yaml").read_text())
+            if not isinstance(policy, dict) or not isinstance(policy.get("policy"), dict) or policy["policy"].get("allow_implicit_invocation") is not False:
+                errors.append("Codex policy must disable implicit invocation")
+        except (ValueError, OSError) as error:
+            errors.append(f"invalid Codex policy: {error}")
+    return errors
+
+
+def reference_errors(path):
+    text = path.read_text()
+    # shortcut: inline Markdown links and literal code-span .md paths only; use a Markdown parser if the repo adopts richer link syntax.
+    targets = re.findall(r"\]\(([^\s)]+)\)", text)
+    if path.name == "SKILL.md":
+        targets += re.findall(r"`([^`\s<>]*(?:\.md|/LICENSE))`", text)
+    errors = []
+    for target in targets:
+        parts = urlsplit(target)
+        if parts.scheme or parts.netloc or not parts.path:
+            continue
+        resolved = path.parent / unquote(parts.path)
+        if not resolved.exists():
+            errors.append(f"{path}: missing local target {target}")
+    return errors
+
+
+def installer_block(readme):
+    blocks = re.findall(r"```sh\n(.*?)\n\s*```", readme, re.S)
+    matches = [block for block in blocks if "ln -s" in block]
+    if len(matches) != 1:
+        raise ValueError("expected exactly one shell installer block")
+    return matches[0]
+
+
+class StructureTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        for command in ("ruby", "sh"):
+            if shutil.which(command) is None:
+                raise RuntimeError(f"required test prerequisite missing: {command}")
+
+    def test_collection_metadata(self):
+        skills = sorted((ROOT / "skills").glob("gstack-*"))
+        self.assertTrue(skills, "collection must not be empty")
+        for directory in skills:
+            with self.subTest(skill=directory.name):
+                self.assertEqual([], skill_errors(directory, collection=True))
+
+    def test_local_references_and_plain_dashes(self):
+        paths = [ROOT / "README.md"] + sorted((ROOT / "skills").rglob("*.md"))
+        paths += sorted((ROOT / "evaluations").glob("*/cases.md"))
+        for path in paths:
+            with self.subTest(path=path.relative_to(ROOT)):
+                self.assertEqual([], reference_errors(path))
+                self.assertNotIn("\u2014", path.read_text())
+
+    def test_metadata_negative_fixtures_and_automatic_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "example"
+            directory.mkdir()
+            valid = "---\nname: example\ndescription: A useful capability.\n---\nBody\n"
+            (directory / "SKILL.md").write_text(valid)
+            self.assertEqual([], skill_errors(directory))
+            self.assertTrue(skill_errors(directory, collection=True))
+            broken = [
+                "No frontmatter\n",
+                "---\n[unterminated\n---\n",
+                "---\n- sequence\n---\n",
+                valid.replace("name: example", "name: wrong"),
+                valid.replace("name: example", "name: bad--name"),
+                valid.replace("name: example", "name: " + "a" * 65),
+                valid.replace("description: A useful capability.", "description: '  '"),
+                valid.replace("description: A useful capability.", "description: 123"),
+                valid.replace("description: A useful capability.", "description: " + "a" * 1025),
+            ]
+            for body in broken:
+                with self.subTest(body=body[:100]):
+                    (directory / "SKILL.md").write_text(body)
+                    self.assertTrue(skill_errors(directory))
+            (directory / "SKILL.md").write_text(valid.replace("description:", "disable-model-invocation: true\ndescription:"))
+            policy = directory / "agents/openai.yaml"
+            policy.parent.mkdir()
+            for value in ("policy: [broken", "policy: {}", "policy:\n  allow_implicit_invocation: 'false'", "policy:\n  allow_implicit_invocation: true"):
+                policy.write_text(value)
+                self.assertTrue(skill_errors(directory, collection=True))
+            policy.write_text("policy:\n  allow_implicit_invocation: false\n")
+            self.assertEqual([], skill_errors(directory, collection=True))
+
+    def test_reference_fixtures(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "notes.md"
+            target.write_text("# Notes\n")
+            skill = root / "SKILL.md"
+            skill.write_text("Read `notes.md`. [Notes](notes.md#notes) [Web](https://example.invalid/x).")
+            self.assertEqual([], reference_errors(skill))
+            target.unlink()
+            self.assertEqual(2, len(reference_errors(skill)))
+            target.symlink_to(root / "absent")
+            self.assertEqual(2, len(reference_errors(skill)))
+            target.unlink()
+            skill.write_text("Read `../LICENSE`.")
+            self.assertEqual(1, len(reference_errors(skill)))
+            (root / "space file.md").write_text("Content")
+            skill.write_text("[Local](space%20file.md)")
+            self.assertEqual([], reference_errors(skill))
+
+    def test_installer_success_repeat_and_conflicts(self):
+        block = installer_block((ROOT / "README.md").read_text())
+        skills = sorted((ROOT / "skills").glob("gstack-*"))
+        def run(home):
+            return subprocess.run(["sh", "-c", block], cwd=ROOT,
+                                  env=dict(os.environ, HOME=str(home)),
+                                  text=True, capture_output=True, timeout=15)
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            result = run(home)
+            self.assertEqual(0, result.returncode, result.stderr)
+            for base in (".claude/skills", ".agents/skills"):
+                self.assertEqual({p.name for p in skills}, {p.name for p in (home / base).iterdir()})
+                for skill in skills:
+                    link = home / base / skill.name
+                    self.assertTrue(link.is_symlink())
+                    self.assertEqual(skill.resolve(), link.resolve())
+            self.assertNotEqual(0, run(home).returncode)
+        for conflict in ("file", "directory", "dangling-link"):
+            with self.subTest(conflict=conflict), tempfile.TemporaryDirectory() as tmp:
+                home = Path(tmp)
+                destination = home / ".agents/skills" / skills[-1].name
+                destination.parent.mkdir(parents=True)
+                if conflict == "file":
+                    destination.write_text("keep")
+                elif conflict == "directory":
+                    destination.mkdir()
+                else:
+                    destination.symlink_to(home / "absent")
+                result = run(home)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("Already exists:", result.stderr)
+                self.assertFalse((home / ".claude").exists())
+                self.assertEqual([destination], list(destination.parent.iterdir()))
+                if conflict == "file":
+                    self.assertEqual("keep", destination.read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()
