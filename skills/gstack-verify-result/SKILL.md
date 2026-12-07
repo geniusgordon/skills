@@ -7,7 +7,7 @@ license: MIT
 
 # Verify Result
 
-Check the result the user needs, on the current artifact. Prefer existing commands and tools. This skill verifies work; it does not authorize new scope or unsafe actions.
+Check the result the user needs, on the current artifact. Prefer existing commands and tools. This skill verifies work; it does not authorize new scope or unsafe actions. A verification request covers safe local checks and local evidence. Reuse the current modification workflow's scope for corrections; verification alone grants no product edits or commits. Ask once only for uncovered actions.
 
 ## 1. Define the result
 

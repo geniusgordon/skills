@@ -7,7 +7,7 @@
 - Missing records and uncertainty:
 - Review method: single agent / authorized independent reviewers.
 
-## Accepted: pending approval
+## Accepted: selected or pending approval
 
 For each item:
 
@@ -29,7 +29,7 @@ For each item, give the evidence, suggested structural mechanism, and scope. Sta
 
 ## Approval
 
-Ask which proposals to apply. Wait before edits. Keep approved scope distinct from future evaluation, installation, and publication permissions.
+Identify proposals already selected by the current request. Ask once for any remaining selection; continue selected edits without another approval pause. A reflect-only request grants no edits. Keep extra evaluation, installation, and publication separate from the local modification workflow.
 
 ## Applied changes
 

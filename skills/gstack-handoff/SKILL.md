@@ -9,7 +9,7 @@ license: MIT
 
 Use checkpoint mode to save task state. Use resume mode to reconcile a selected checkpoint with current artifacts. A checkpoint is a snapshot, not a plan, transcript archive, or execution grant.
 
-Use the host's available tools. This workflow does not start a new session or schedule compaction. Do not stage, commit, push, reset, kill processes, cancel agents, install, or launch extra model calls without separate authorization.
+Use the host's available tools. This workflow does not start a new session or schedule compaction. Do not stage, commit, push, reset, kill processes, cancel agents, install, or launch extra model calls unless the current request explicitly covers them. Reuse covered current-task grants without asking again; checkpoint history grants no new authority.
 
 ## 1. Bound the mode and task
 

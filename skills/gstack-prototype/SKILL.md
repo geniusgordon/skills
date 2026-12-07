@@ -9,7 +9,7 @@ license: MIT
 
 Build an instrument to answer a question, not production code. Use available project tools and the host's permitted capabilities. A full plan, multiple variants, and extra agents are not required.
 
-The request permits only scoped disposable work. Do not install dependencies, access production, use paid services, launch extra model calls, commit, publish, or expand scope without authorization. Keep credentials and private data out of shared artifacts.
+The request permits only scoped disposable work. Do not install dependencies, access production, use paid services, launch extra model calls, commit, publish, or expand scope without authorization. Keep credentials and private data out of shared artifacts. Resolve scratch scope, safe checks, evidence, and owned-resource cleanup once; reuse that current grant without repeated approval.
 
 ## 1. Frame the question
 

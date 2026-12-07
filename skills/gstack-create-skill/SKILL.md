@@ -9,7 +9,9 @@ license: MIT
 
 Create or update the smallest skill that owns the requested behavior. Use the host's available tools and the target repository's conventions.
 
-A request to create or modify a skill authorizes that scope. A reflection proposal alone does not authorize edits. Keep installation, publication, and extra paid model runs separate.
+A request to create or modify a skill authorizes that scope. A reflection proposal alone does not authorize edits.
+
+A modification request covers scoped local edits, safe checks, local evidence, and corrections to review findings. Define atomic units before review; each unit includes one fresh reviewer and up to two affected-scope re-reviews. Allow at most three total attempted review calls per unit, including failures, timeouts, replacements, and retries. Do not split units to replenish calls. Record this limit and reuse it without another approval request. Inspect the complete staged diff and commit only reviewed unit paths or hunks. Keep unrelated index content intact and outside the commit; pause if safe separation is unavailable. Before any commit attempt, inspect applicable hooks and establish that product-byte changes stop commit creation. Otherwise leave the commit pending. Run normal hooks without bypass or unauthorized changes. After a stopped attempt changes bytes, rerun affected checks and review before retrying. Compare committed bytes with the checked/reviewed artifact; drift reopens acceptance. Pause when ownership, hook behavior, review access, or the remaining allowance is unclear. Explicit user or project restrictions override these defaults. Extra experiment calls, installation, production access, destructive actions, push, PRs, merge, deployment, and publication need specific authorization.
 
 ## 1. Establish the target
 
@@ -69,7 +71,7 @@ Obtain a run budget before extra paid model calls. If scope, host permission, an
 
 Revise only within authorized scope after observed failures. Keep structural correctness, smoke results, and comparative behavior evidence separate. Clearer wording alone proves no improvement.
 
-Report the created or updated skill, canonical paths, design choices, checks actually run, remaining uncertainty, and one next action when needed. Do not install, commit, push, or publish without authorization.
+After local checks, complete the fresh review, in-scope corrections, and affected-scope re-reviews within the unit allowance. Commit only the checked and reviewed unit, then report its SHA, canonical paths, actual checks, review coverage, and remaining uncertainty. A blocked review leaves the commit pending. Extra evaluation remains optional and separately budgeted.
 
 Completion: a checked artifact with honest evidence, or a specific blocker; any comparative claim follows Eval's evidence rules.
 

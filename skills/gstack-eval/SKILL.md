@@ -21,7 +21,7 @@ Start with five cases: three target tasks, one blocked-environment case, and one
 
 Write three to five observable criteria. Include task correctness, evidence quality, and relevant regressions. Define critical failures as adoption blockers. Use executable checks before subjective scores.
 
-Record the approved run count and resource limits. If the user gave no budget, propose a bounded run matrix and obtain approval before paid agent runs. Document work can proceed without that approval.
+Record the approved run count and resource limits. If the user gave no budget, propose a bounded run matrix and obtain approval before paid agent runs. Document work can proceed without that approval. Reuse a current grant covering the complete matrix, including judges, holdouts, and retries; ask only for missing limits or an extension. Modification-review calls do not fund this experiment.
 
 Completion: a fixed case set, rubric, decision rule, and authorized run matrix.
 

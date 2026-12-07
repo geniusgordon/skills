@@ -9,7 +9,7 @@ license: MIT
 
 Deliver a design and an executable plan, not the production change. Use the target project's conventions and available tools.
 
-Write only the agreed plan and evidence artifacts, plus permitted isolated scratch prototypes. Preserve production source, user edits, existing services, and shared data. Do not install dependencies, commit, publish, or launch extra model runs without authorization. A request to plan is not permission to implement.
+Write only the agreed plan and evidence artifacts, plus permitted isolated scratch prototypes. Preserve production source, user edits, existing services, and shared data. Do not install dependencies, commit, publish, or launch extra model runs without authorization. A request to plan is not permission to implement. Reuse current task grants for covered probes or calls; ask once only for missing scope or limits.
 
 Keep a short checklist with one active step. This workflow does not require Arena, a specific provider, or a session handoff system.
 

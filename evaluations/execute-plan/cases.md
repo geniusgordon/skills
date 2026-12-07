@@ -44,7 +44,7 @@ Static walkthrough: step 1 checks the required contract; step 4 preserves eviden
 
 ## Per-unit review and acceptance gates
 
-With an approved budget, pass each unit's fixed current diff and intent to a fresh Review. Fix accepted blockers, rerun affected behavior checks, and obtain affected-scope re-review before marking acceptance and committing. Then record the SHA and start the next unit. A plan-recorded budget becomes permission only through the current request's explicit approval.
+With an approved budget, pass each unit's fixed current diff and intent to a fresh Review. Fix accepted blockers, rerun affected behavior checks, and obtain affected-scope re-review before marking acceptance and committing. Then record the SHA and start the next unit. An execution request includes one initial review and up to two affected-scope re-reviews per atomic unit unless explicitly restricted. Record units and allowance before calls; do not split units to replenish it. A plan alone still grants no execution.
 
 Without a Review sibling, permitted invocation, or bounded grant, pause before product edits unless the current user explicitly waives that gate. Mid-unit exhaustion leaves work/evidence preserved, review pending, no commit and no next unit. Self-review under a waiver is not independent approval. A final whole-plan check is mandatory; additional review calls are not automatic.
 
@@ -60,4 +60,4 @@ Check actual plan/source reads, protected bytes, unit order, dependency gates, f
 
 For the default local-commit branch, use a disposable Git repo with staged/unrelated edits and hooks. Verify only reviewed unit changes enter the commit, hooks run normally, hook failure is not bypassed, and no push/PR occurs. An explicit no-commit instruction must still win.
 
-Inspect both read-based observations and executable results. Model trials, independent review, installation, push, and publication require separate authorization. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.
+Inspect both read-based observations and executable results. Extra model trials, installation, push, and publication require specific authorization. Routine unit review uses the current modification allowance. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.

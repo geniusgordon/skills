@@ -9,6 +9,8 @@ license: MIT
 
 Own the diagnosis, change, and evidence. Use the host's available tools. This workflow requires the sibling `gstack-verify-result` skill in step 4. Follow the host's invocation controls; a dependency pointer is not permission to bypass a blocked skill call.
 
+A modification request covers scoped local edits, safe checks, local evidence, and corrections to review findings. Define atomic units before review; each unit includes one fresh reviewer and up to two affected-scope re-reviews. Allow at most three total attempted review calls per unit, including failures, timeouts, replacements, and retries. Do not split units to replenish calls. Record this limit and reuse it without another approval request. Inspect the complete staged diff and commit only reviewed unit paths or hunks. Keep unrelated index content intact and outside the commit; pause if safe separation is unavailable. Before any commit attempt, inspect applicable hooks and establish that product-byte changes stop commit creation. Otherwise leave the commit pending. Run normal hooks without bypass or unauthorized changes. After a stopped attempt changes bytes, rerun affected checks and review before retrying. Compare committed bytes with the checked/reviewed artifact; drift reopens acceptance. Pause when ownership, hook behavior, review access, or the remaining allowance is unclear. Explicit user or project restrictions override these defaults. Extra experiment calls, installation, production access, destructive actions, push, PRs, merge, deployment, and publication need specific authorization.
+
 Keep a short checklist with one active step. Use disposable data and the current project surface. Ask before production writes, destructive operations, or extra paid services. Redact secrets in evidence.
 
 ## 1. Reproduce
@@ -41,7 +43,7 @@ If a cheap test seam reaches the real failure, create the regression check first
 
 Check relevant variations that could expose a symptom-only fix, such as a distinct request, an incompatible retry, or an unchanged path. Select variations from the actual contract rather than a fixed universal list.
 
-Remove temporary instrumentation and rejected experiments. Preserve user changes. This skill does not authorize commits, PRs, or merges.
+Remove temporary instrumentation and rejected experiments. Preserve user changes. Commit only after final checks and fresh review clear.
 
 Completion: a scoped patch tied to the observed cause, with a failing-before check or a documented limitation.
 
@@ -54,6 +56,8 @@ Rerun the original reproduction against the final artifact on the same surface. 
 Report the user-visible result, root cause, smallest fix, exact checks and relevant failing-before/passing-after output, and uncovered conditions. Keep evidence from before the final edit separate. Use **verified**, **failed**, or **unverified** as that skill defines them.
 
 For an intermittent defect, report attempts and remaining uncertainty. A finite run without the symptom does not prove absence.
+
+After verification, obtain the unit's fresh review. Correct accepted in-scope findings, rerun affected checks, and obtain affected-scope re-review within the allowance. Commit only after both gates clear; report the SHA and review status. Missing review evidence or exhausted allowance leaves the commit pending.
 
 Completion: final-artifact evidence establishes the result, or the report explicitly states failure or missing evidence.
 

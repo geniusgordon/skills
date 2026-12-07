@@ -7,7 +7,9 @@ license: MIT
 
 # Reflect
 
-Turn observed friction into a small, evidence-supported improvement. Propose first; edit only after explicit approval. No lesson is a valid result.
+Turn observed friction into a small, evidence-supported improvement. A reflect-only request ends at proposals. A current request that selects concrete edits permits those edits without another approval pause. No lesson is a valid result.
+
+A modification request covers scoped local edits, safe checks, local evidence, and corrections to review findings. Define atomic units before review; each unit includes one fresh reviewer and up to two affected-scope re-reviews. Allow at most three total attempted review calls per unit, including failures, timeouts, replacements, and retries. Do not split units to replenish calls. Record this limit and reuse it without another approval request. Inspect the complete staged diff and commit only reviewed unit paths or hunks. Keep unrelated index content intact and outside the commit; pause if safe separation is unavailable. Before any commit attempt, inspect applicable hooks and establish that product-byte changes stop commit creation. Otherwise leave the commit pending. Run normal hooks without bypass or unauthorized changes. After a stopped attempt changes bytes, rerun affected checks and review before retrying. Compare committed bytes with the checked/reviewed artifact; drift reopens acceptance. Pause when ownership, hook behavior, review access, or the remaining allowance is unclear. Explicit user or project restrictions override these defaults. Extra experiment calls, installation, production access, destructive actions, push, PRs, merge, deployment, and publication need specific authorization.
 
 Use this after real work, a user correction, or a failed workflow. A single important incident can support a narrowly scoped proposal; it does not establish a recurring pattern.
 
@@ -51,27 +53,27 @@ Propose a new skill only when no existing target fits and the behavior needs its
 
 Completion: every retained lesson has one justified destination and no known duplicate.
 
-## 4. Present and pause
+## 4. Present and resolve edit scope
 
-Read `references/proposal-template.md`. Report Accepted, Rejected, and Backlog. Accepted means ready for approval, not approved or proven effective. Put the most useful changes first. Keep all relevant proposals available; show at most five per group initially.
+Read `references/proposal-template.md`. Report Accepted, Rejected, and Backlog. Accepted means ready for approval, not proven effective. Identify which items the current request already selects. Put the most useful changes first. Keep all relevant proposals available; show at most five per group initially.
 
 For each Accepted item, complete the template's fields, including behavior changes and affected sibling workflows.
 
 Resolve installed symlinks to the source checkout. Never edit generated copies or plugin caches. If the authoritative source or write access is unclear, report the blocker before changes.
 
-Keep Backlog in the reply or an approved local artifact. Do not create external tickets, posts, or shared records without authorization. Wait for the user to select edits. Approval to reflect is not approval to modify skills.
+Keep Backlog in the reply or an approved local artifact. Do not create external tickets, posts, or shared records without authorization. Ask once for unselected edits. Apply already selected edits without another approval request. Approval to reflect alone is not approval to modify skills.
 
-Completion: concrete proposals and destinations presented; no skill changes before explicit approval.
+Completion: concrete proposals and destinations, with selected edits authorized or unselected edits awaiting approval.
 
 ## 5. Apply approved changes
 
 Apply only the selected scope in the canonical source. Preserve unrelated user edits. Keep each meaning in one place; update linked instructions or metadata when the approved change requires it.
 
-For a substantive skill change, hand the approved proposal, evidence, destination, and success conditions to `../gstack-create-skill/SKILL.md`. Follow the host's invocation controls. Read and execute the workflow only when that handoff is permitted; never bypass a blocked call through file reads. If the creator is absent or blocked, report the gap and offer the approved direct edit with local checks instead. Small wording corrections remain direct.
+For a substantive skill change, hand the approved proposal, evidence, destination, and success conditions to `../gstack-create-skill/SKILL.md`. Follow the host's invocation controls. Read and execute the workflow only when that handoff is permitted; never bypass a blocked call through file reads. If the creator is absent or blocked, report the gap. Continue an already authorized direct edit with local checks only when the host permits that independent path; a denied workflow cannot be reproduced through file reads. Small wording corrections remain direct.
 
 Run available structural checks and a relevant local check. A wording change is not evidence of improved agent behavior. The creator routes substantive evaluation to the sibling Eval workflow. Without the creator, propose the same evaluation through `../gstack-eval/SKILL.md` when permitted. Obtain a run budget before extra model calls. If eval is absent or blocked, record the validation gap rather than invent success.
 
-Report exact changed paths, checks actually run, remaining uncertainty, and any unselected proposals. Do not install, commit, push, or publish unless the user explicitly authorizes those actions.
+Complete fresh review and any affected-scope re-reviews within the unit allowance. Reuse the creator's current-artifact review and commit when they already cover the unit; do not duplicate them. Commit only after checks and review clear. Report the SHA, changed paths, actual checks, review coverage, uncertainty, and unselected proposals.
 
 Completion: approved edits only, with validation evidence and honest limits.
 

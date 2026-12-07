@@ -25,7 +25,7 @@ Read the complete affected logic and relevant callers, data contracts, validatio
 
 Identify the important invariants and the facts on which change safety depends. Seek a concrete trigger and causal mechanism, not a list of hypothetical future failures. Prioritize correctness, security, data integrity, regressions, and wrong shipped instructions; omit style preferences and unrelated redesigns.
 
-Review one target directly by default. For independent acceptance, use one fresh reviewer that did not author the change. Additional reviewers or models require an approved call/retry budget and host capability. A self-review is not independent agreement. Keep configured providers and host invocation controls; no required delegation tool exists.
+Review one target directly by default. A review-only request permits safe local checks and evidence, not product edits or commits. When called from an authorized modification workflow, use its recorded allowance: one fresh nonauthor reviewer and up to two affected-scope re-reviews per atomic unit by default. At most three total attempts are included per unit; failures, timeouts, replacements, and retries consume that limit. The reviewer executes that assigned call; do not recursively dispatch another reviewer. Reuse remaining authorization without asking again. Additional calls require an explicit extension and host capability. A self-review is not independent agreement. Keep configured providers and host invocation controls; no required delegation tool exists.
 
 Completion: relevant contracts and downstream consequences inspected, with specific candidate defects or explicitly bounded uncertainty.
 

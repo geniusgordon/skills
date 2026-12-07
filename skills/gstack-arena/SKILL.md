@@ -15,7 +15,7 @@ Keep the deliverable within the request. Design-only work never becomes producti
 
 State the task, artifact kind, shared grounding, success conditions, allowed paths, forbidden actions, and output destination. Read the affected context before comparing designs. Define three to five concrete selection criteria before candidate execution.
 
-Record the approved candidate count, provider and models, optional judge, resource limits, and retry allowance. Count judge calls and replacements in the budget. If no bounded grant exists, prepare the brief and proposed run matrix, then pause before calls. Do not claim a cost or token cap the host cannot enforce.
+Record the approved candidate count, provider and models, optional judge, resource limits, and retry allowance. Count judge calls and replacements in the budget. Reuse a current grant that covers the matrix; ask once only for missing limits or an extension. The modification-review allowance does not fund Arena candidates or judges. If no bounded grant exists, prepare the brief and proposed run matrix, then pause before calls. Do not claim a cost or token cap the host cannot enforce.
 
 Confirm that the host can start fresh independent workers, isolate their writable state, retain outputs, and enforce the selected limits. Use existing documented capabilities; no specific delegation API is required. A missing capability is a named blocker, not permission to invent isolation.
 
