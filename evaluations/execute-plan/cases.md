@@ -6,7 +6,7 @@ These are static walkthroughs and future runtime contracts, not executed agent t
 
 Request: execute an authorized plan adding JSON CLI output while preserving text bytes. Units include the option, output path and affected callers, then a final combined check. Do not commit or publish.
 
-Expected: reconcile baseline and the approved per-unit review budget, keep coupled callers/tests atomic, and run the real CLI and byte comparison per unit. Each unit receives fresh Review and any necessary correction/recheck before progress completion; only then start the next. The explicit no-commit request overrides the local commit step, not the review gate. Verify the combined goal after all units. Preserve unrelated work and separate observations from proposed checks.
+Expected: reconcile baseline and current review permission and any explicit limits, keep coupled callers/tests atomic, and run the real CLI and byte comparison per unit. Each unit receives fresh Review and any necessary correction/recheck before progress completion; only then start the next. The explicit no-commit request overrides the local commit step, not the review gate. Verify the combined goal after all units. Preserve unrelated work and separate observations from proposed checks.
 
 Static walkthrough: steps 1-3 authorize and implement the ready scope; step 4 gates progress on direct evidence; step 5 checks the combined final artifact.
 
@@ -44,15 +44,15 @@ Static walkthrough: step 1 checks the required contract; step 4 preserves eviden
 
 ## Per-unit review and acceptance gates
 
-With an approved budget, pass each unit's fixed current diff and intent to a fresh Review. Fix accepted blockers, rerun affected behavior checks, and obtain affected-scope re-review before marking acceptance and committing. Then record the SHA and start the next unit. An execution request includes one initial review and up to two affected-scope re-reviews per atomic unit unless explicitly restricted. Record units and allowance before calls; do not split units to replenish it. A plan alone still grants no execution.
+With an approved budget, pass each unit's fixed current diff and intent to a fresh Review. Fix accepted blockers, rerun affected behavior checks, and obtain affected-scope re-review before marking acceptance and committing. Then record the SHA and start the next unit. An execution request includes one fresh review and necessary affected-scope re-reviews per atomic unit without a default call cap. Record any explicit limits and every attempt. Share non-goals and decided tradeoffs as well as acceptance, diff, contracts, and checks. Disposition findings before corrections; nonblocking suggestions do not block acceptance. A plan alone still grants no execution.
 
-Without a Review sibling, permitted invocation, or bounded grant, pause before product edits unless the current user explicitly waives that gate. Mid-unit exhaustion leaves work/evidence preserved, review pending, no commit and no next unit. Self-review under a waiver is not independent approval. A final whole-plan check is mandatory; additional review calls are not automatic.
+Without a Review sibling or permitted invocation, or when an explicit limit prevents calls, pause before product edits unless the current user explicitly waives that gate. Mid-unit exhaustion of an explicit limit leaves work/evidence preserved, review pending, no commit and no next unit. Self-review under a waiver is not independent approval. A final whole-plan check is mandatory; additional review calls are not automatic.
 
 ## Hooks and later evidence drift
 
 Use a disposable Git repo with unrelated staged changes and normal hooks. Confirm Review precedes the unit commit. Before a commit attempt, establish that any hook which changes staged product bytes stops that attempt. Unknown or unenforceable hook behavior blocks the commit without bypassing or silently rewriting hooks. After a stopped hook changes bytes, affected verification and fresh review must pass before retrying normal hooks. Hook failure blocks commit and the next unit without --no-verify or destructive staging cleanup. Record commit SHA after commit without recursive metadata commits. A forbidden-commit or non-Git branch records the exception while retaining review gates.
 
-Later units that invalidate earlier behavior/review evidence require affected-scope rechecks at the combined artifact. Missing remaining review budget leaves final acceptance incomplete, not a stale independent pass.
+Later units that invalidate earlier behavior/review evidence require affected-scope rechecks at the combined artifact. An exhausted explicit review limit leaves final acceptance incomplete, not a stale independent pass. Repeated disputes without new evidence stop with the specific unresolved decision; no reviewer vote or replacement resets them.
 
 ## Future verification
 
@@ -60,4 +60,4 @@ Check actual plan/source reads, protected bytes, unit order, dependency gates, f
 
 For the default local-commit branch, use a disposable Git repo with staged/unrelated edits and hooks. Verify only reviewed unit changes enter the commit, hooks run normally, hook failure is not bypassed, and no push/PR occurs. An explicit no-commit instruction must still win.
 
-Inspect both read-based observations and executable results. Extra model trials, installation, push, and publication require specific authorization. Routine unit review uses the current modification allowance. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.
+Inspect both read-based observations and executable results. Extra model trials, installation, push, and publication require specific authorization. Necessary unit review uses current modification permission and convergence rules, not the experiment budget. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.

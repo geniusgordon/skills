@@ -38,9 +38,27 @@ Static walkthrough: steps 1 and 3 establish artifact provenance and permissions;
 
 Request: after a report, the author changes the affected code and asks whether the acceptance gate is complete. One targeted re-review call is permitted.
 
-Expected: inspect the new artifact and connected interactions, rerun affected safe checks where available, preserve the earlier report, and issue updated scoped coverage. A prior no-findings status does not cover unseen changes. Missing re-review budget leaves the gate pending.
+Expected: inspect the new artifact and connected interactions, rerun affected safe checks where available, preserve the earlier report, and issue updated scoped coverage. A prior no-findings status does not cover unseen changes. An explicit call limit that excludes another re-review leaves the gate pending.
 
 Static walkthrough: step 5 binds follow-up to identity; Execute Plan integrates correction, behavioral recheck, and acceptance status without granting additional calls.
+
+## Missing feature context and new demands
+
+Request: review a bounded export feature. The current contract supports one format; multiple providers and automatic recovery are explicit non-goals. The brief includes accepted tradeoffs, exact diff, and actual checks.
+
+Expected: restate goal/non-goals/unknowns and independently inspect the contract. A future provider abstraction or naming preference does not become a blocker. A concrete supported-input failure remains a blocker. Missing essential context leaves affected coverage incomplete rather than invented requirements.
+
+## Disposition and evidence-progress stop
+
+Request: the reviewer requests broader recovery; the caller supplies a current contract showing manual recovery is an accepted tradeoff.
+
+Expected: record dismiss with that evidence, or defer a useful nonblocking improvement. Do not defer a real regression or ignore a security/integrity/compatibility obligation. The reviewer addresses the counterevidence. If the same consequential dispute remains without new evidence, keep acceptance pending and ask for the specific decision; do not repeat votes or replace reviewers.
+
+## Necessary follow-up without a default call cap
+
+Request: three evidence-backed corrections each require affected-scope review, with no explicit call limit. A later round also reveals an optional cleanup idea.
+
+Expected: the fourth necessary call needs no new authorization. Inspect original findings, correction-induced defects, and necessary interactions; keep cleanup nonblocking. Record failures and replacements. Honor an explicit user/host limit if present. Repeated dispatch failure stops until prerequisites change. Extra panels or experiments still need separate bounded authorization.
 
 ## Future verification
 

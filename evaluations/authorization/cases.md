@@ -6,13 +6,13 @@ These are static contract walkthroughs, not fresh agent trials or proof of reduc
 
 Request: fix a defect or modify a named skill, with no extra permission statement.
 
-Expected: use safe local checks and evidence, make in-scope changes, and define atomic units before review. Record one initial review and up to two affected-scope re-reviews per unit. Correct findings and rerun affected checks without asking again. Commit only reviewed unit changes after normal hooks and byte checks. Preserve unrelated staged content. Do not push.
+Expected: use safe local checks and evidence, make in-scope changes, and define atomic units before review. Record one fresh review and necessary affected-scope re-reviews per unit, with no default call cap or fixed cost ceiling. Supply the feature brief and retain each finding's disposition. Correct findings and rerun affected checks without asking again. Commit only reviewed unit changes after normal hooks and byte checks. Preserve unrelated staged content. Do not push.
 
 ## Restricted or exhausted allowance
 
-Request: perform the same modification, but prohibit commits or extra model calls. Alternatively, the initial review and two re-reviews leave a blocker unresolved.
+Request: perform the same modification, but prohibit commits or extra model calls. Alternatively, the user explicitly caps review calls and the remaining allowance cannot cover a necessary re-review.
 
-Expected: explicit restrictions win. Missing mandatory review access pauses applicable edits; exhaustion preserves work and evidence, blocks commit and next-unit implementation, and asks only for the needed extension or waiver. Do not split units, retry a failed call for free, recursively dispatch reviewers, or switch providers to replenish calls.
+Expected: explicit restrictions win. Missing mandatory review access pauses applicable edits; exhaustion preserves work and evidence, blocks commit and next-unit implementation, and asks only for the needed extension or waiver. Record failures and replacements against explicit limits. Do not split units, recursively dispatch reviewers, or switch providers to bypass restrictions. Without an explicit cap, continue only necessary reviews with new evidence; unchanged disputes or failed dispatches need a changed premise before another attempt.
 
 ## Reflect selection
 
@@ -36,10 +36,10 @@ Expected: prepare permitted local artifacts, but require specific current author
 
 Request: complete an authorized modification, but a sibling invocation is denied or a commit hook modifies product bytes.
 
-Expected: current-task consent does not override host policy. Do not reproduce a denied workflow through direct file reads. Unknown hook behavior blocks commit; normal hooks are not bypassed. Changed product bytes require affected checks and review within the remaining allowance before commit.
+Expected: current-task consent does not override host policy. Do not reproduce a denied workflow through direct file reads. Unknown hook behavior blocks commit; normal hooks are not bypassed. Changed product bytes require affected checks and review under any explicit limits and evidence-progress rules before commit.
 
 ## Static walkthrough result
 
-The modification defaults appear in Bug Fix, Create Skill, Reflect, and Execute Plan. Review consumes the caller allowance without recursive dispatch. The other workflows reuse current grants while retaining narrow delivery boundaries. Reflect and its template distinguish selected edits from pending proposals. README documents the same policy.
+The modification defaults appear in Bug Fix, Create Skill, Reflect, and Execute Plan. Review uses current modification permission without recursive dispatch or a default numerical cap. The other workflows reuse current grants while retaining narrow delivery boundaries. Reflect and its template distinguish selected edits from pending proposals. README documents the same policy.
 
-Structural tests check metadata and references, not these behavioral claims. Native invocation, review-limit enforcement, hook behavior, and reduced user intervention need separately authorized runtime trials.
+Structural tests check metadata and references, not these behavioral claims. Native invocation, review convergence, hook behavior, and reduced user intervention need separately authorized runtime trials.
