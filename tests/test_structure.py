@@ -104,6 +104,38 @@ class StructureTests(unittest.TestCase):
                 self.assertEqual([], reference_errors(path, code_spans=path.is_relative_to(ROOT / "skills")))
                 self.assertNotIn("\u2014", path.read_text())
 
+    def test_shared_contract_composition(self):
+        contracts = {
+            "gstack-verify-result": "# Verify Result",
+            "gstack-review": "# Review",
+        }
+        for name, heading in contracts.items():
+            root = ROOT / "skills" / name
+            wrapper = (root / "SKILL.md").read_text()
+            contract = (root / "references/contract.md").read_text()
+            with self.subTest(skill=name):
+                self.assertIn("`references/contract.md`", wrapper)
+                self.assertIn("explicit standalone entrypoint", wrapper)
+                self.assertTrue(contract.startswith(heading + "\n"))
+                self.assertNotIn("\n---\nname:", contract)
+                self.assertIn("../../../LICENSE", contract)
+        for name in ("gstack-execute-plan", "gstack-bug-fix", "gstack-create-skill"):
+            body = (ROOT / "skills" / name / "SKILL.md").read_text()
+            with self.subTest(caller=name):
+                self.assertIn("../gstack-review/references/contract.md", body)
+                self.assertNotIn("../gstack-review/SKILL.md", body)
+                self.assertNotIn("../gstack-verify-result/SKILL.md", body)
+                if name != "gstack-create-skill":
+                    self.assertIn("../gstack-verify-result/references/contract.md", body)
+        execute = (ROOT / "skills/gstack-execute-plan/SKILL.md").read_text()
+        self.assertIn("without separate skill activation", execute)
+        self.assertIn("one fresh nonauthor reviewer", execute)
+        self.assertIn("actual host restrictions deny necessary operations", execute)
+        review = (ROOT / "skills/gstack-review/references/contract.md").read_text()
+        verify = (ROOT / "skills/gstack-verify-result/references/contract.md").read_text()
+        self.assertIn("does not authorize merge or fix application", review)
+        self.assertIn("verification alone grants no product edits or commits", verify)
+
     def test_metadata_negative_fixtures_and_automatic_target(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp) / "example"
