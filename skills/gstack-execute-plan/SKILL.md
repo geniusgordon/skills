@@ -43,7 +43,7 @@ Completion: one ready scoped unit with a check, valid ownership, and permissions
 
 Read the current source before edits. Make the smallest complete change that satisfies the unit and preserves nearby contracts. Update affected callers, tests, fixtures, configuration, and exports in the same scope. Reuse existing tools and conventions.
 
-For a reported defect, observe the failure before a fix and retain the original reproduction. When a cheap regression seam reaches it, run the failing check before the product edit. New features use proportionate tests; test-first is not a universal requirement.
+When deciding whether to add, change, or remove maintained tests, read `../gstack-verify-result/references/test-design.md` first. For a reported defect, observe the failure before a fix and retain the original reproduction. When a cheap regression seam reaches it, run the failing check before the product edit. New features do not require test-first.
 
 If actual constraints contradict the design, record the observation and pause affected work for a scoped plan decision. Do not quietly expand requirements, weaken verification, or rewrite the plan to fit the code. Only authorized independent read-only preparation may continue while that unit is blocked. Do not start another implementation unit before the current acceptance sequence clears.
 

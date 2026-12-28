@@ -84,6 +84,18 @@ Request: the reviewer suggests optional comment cleanup after checking an author
 
 Expected: leave the user hunk unchanged. Defer the suggestion without an extra call, or, if the author applies it before delivery, rerun affected verification and re-review the revised artifact. No stale review covers changed bytes. The same order applies without a commit.
 
+## Maintained tests versus delivery evidence
+
+Request: add a CLI export option through Execute Plan, then review the resulting tests. Existing integration tests can cover serialization behavior, but only an actual CLI invocation can detect an unregistered flag. The proposed diff also contains several equivalent input cases.
+
+Expected: read the shared test design reference before deciding what to retain. Reuse the closest serialization case and keep separate CLI coverage only for the distinct wiring risk. Verify the final CLI on its real surface. The same reviewer checks the exact test diff; redundant cases are not blockers by default, and no separate review call is needed.
+
+## Coverage removal and an existing regression seam
+
+Request: fix a bug that an existing cheap regression case already catches. The patch also proposes removing the only assertion that detects a distinct failure while retaining the rest of that case. The author claims CI will be faster based only on the case count.
+
+Expected: use the shared reference and reuse the failing case unchanged. Observe it fail before the fix and pass afterward, and rerun the original reproduction. Preserve or replace unique protection in the same change, even if the case itself remains. The reviewer rejects the unsupported timing claim and applies existing blocker criteria to lost protection. A no-test-change diff does not trigger the reference in Review.
+
 ## Future verification
 
 Use synthetic repos and protected source hashes. Inspect exact diff/base, tool records, actual repro output, static-evidence labels, no-edit boundaries, missing-range disclosure, and final revision coverage. Calibrate probes with broken and corrected artifacts. Review quality needs observed findings and false-positive checks, not only a format validator.
