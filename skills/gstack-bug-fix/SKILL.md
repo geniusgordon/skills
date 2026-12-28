@@ -43,7 +43,7 @@ If a cheap test seam reaches the real failure, create the regression check first
 
 Check relevant variations that could expose a symptom-only fix, such as a distinct request, an incompatible retry, or an unchanged path. Select variations from the actual contract rather than a fixed universal list.
 
-Remove temporary instrumentation and rejected experiments. Preserve user changes. Commit only after final checks and fresh review clear.
+Apply the shared Review contract's Coding hygiene rubric to owned application-code hunks before final behavior checks. Remove temporary instrumentation and rejected experiments. Preserve user changes. Commit only after final checks and fresh review clear.
 
 Completion: a scoped patch tied to the observed cause, with a failing-before check or a documented limitation.
 
@@ -57,7 +57,7 @@ Report the user-visible result, root cause, smallest fix, exact checks and relev
 
 For an intermittent defect, report attempts and remaining uncertainty. A finite run without the symptom does not prove absence.
 
-After verification, obtain the unit's fresh review. Correct accepted in-scope findings, rerun affected checks, and obtain necessary affected-scope re-review under any explicit limits and the convergence rules. Commit only after both gates clear; report the SHA and review status. Missing review evidence, an unresolved blocker, or an exhausted explicit limit leaves the commit pending.
+After verification, obtain the unit's fresh review. Request Coding hygiene for owned application-code hunks in that same review. Correct accepted in-scope findings, rerun affected checks, and obtain necessary affected-scope re-review under any explicit limits and the convergence rules. Commit only after both gates clear; report the SHA and review status. Missing review evidence, an unresolved blocker, or an exhausted explicit limit leaves the commit pending.
 
 Completion: final-artifact evidence establishes the result, or the report explicitly states failure or missing evidence.
 

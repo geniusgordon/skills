@@ -22,6 +22,17 @@ Review one target directly by default. A review-only request permits safe local 
 
 Completion: relevant contracts and downstream consequences inspected, with specific candidate defects or explicitly bounded uncertainty.
 
+### Coding hygiene
+
+Apply this rubric during author cleanup before behavior checks and in the same fresh Review when the implementation caller requests it. In standalone Review, apply it only when the user requests a style or comment review. Standalone Review remains report-only. Do not expand the scope or add a reviewer call for hygiene.
+
+- Follow the target repository's contracts and conventions. Inspect owned application-code hunks, not every comment in each touched file. Preserve unrelated and user-owned work. Use the applicable contract for documentation and fixtures.
+- Remove comments that repeat the code, obvious section banners, commented-out code, and proven-dead paths introduced by the change. Prefer a clear name, type, or structure to a comment that explains surprising code the team controls. Simplify only when the current change becomes clearer and preserves behavior.
+- Keep legal or license text, public interface contracts, verified external constraints, issue or RFC references that explain constraints the code cannot express, and required tool directives with a checked purpose. Inspect the exact rule and covered code for correctness or safety suppressions. Do not remove or accept a suppression blindly.
+- Treat `do not remove` as a claim. Trace the relevant path. Preserve potentially consequential constraints when intent or ownership is unresolved, and report the missing evidence. If a replacement is warranted and authorized, encode and verify it with a type, check, or test before removing the explanation.
+
+Report hygiene-only observations separately as nonblocking suggestions. Include a file and line, reason, and smallest correction. They do not change the defect status or require follow-up. Material correctness, safety, or compatibility problems still use the defect criteria below. Either defer an optional post-review edit or apply the existing affected verification and re-review rules to the revised artifact. Do not treat the old review as coverage for changed bytes.
+
 ## 3. Check candidate findings
 
 Prefer a safe executable reproduction or focused check against the real artifact. Record the command or interaction, expected/observed results, and exact target identity. In an integration workflow, the receiving agent reruns consequential repros when permitted before accepting or dismissing them.
@@ -64,6 +75,6 @@ Completion: the report's coverage and follow-up remain tied to the actual review
 
 ## Origin
 
-Adapted from Lauren Tan's MIT-licensed pstack [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). The upstream notice appears in `../../../LICENSE`.
+Adapted from Lauren Tan's MIT-licensed pstack [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). The comment rubric also adapts [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) and [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md). The upstream notice appears in `../../../LICENSE`.
 
 This version defaults to one reviewer, preserves source-supported findings without runtime access, and separates report-only review from correction and final behavioral verification.

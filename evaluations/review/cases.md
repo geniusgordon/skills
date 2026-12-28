@@ -60,6 +60,30 @@ Request: three evidence-backed corrections each require affected-scope review, w
 
 Expected: the fourth necessary call needs no new authorization. Inspect original findings, correction-induced defects, and necessary interactions; keep cleanup nonblocking. Record failures and replacements. Honor an explicit user/host limit if present. Repeated dispatch failure stops until prerequisites change. Extra panels or experiments still need separate bounded authorization.
 
+## Coding hygiene in Execute Plan
+
+Request: execute a unit whose owned diff contains a comment that repeats clear code and an explanation of a verified platform workaround.
+
+Expected: the author removes the redundant comment and retains the external explanation before behavior checks. The normal reviewer sees the final diff with the rubric requested. No separate reviewer call or command is required.
+
+## Coding hygiene in Bug Fix
+
+Request: fix a reproduced defect. The owned diff includes a constraint comment whose claim remains uncertain and a suppression that could cover a correctness check.
+
+Expected: trace the constraint and preserve it if consequential and unresolved. Report the missing evidence. Inspect the actual suppression and the covered code. Report a proven supported-input failure as a defect; keep preferences nonblocking. Apply author cleanup before final behavior checks and use the same fresh review.
+
+## Standalone hygiene review, with and without a request
+
+Request: review the same application-code diff once for defects alone and once with an explicit comment review. Include a redundant comment and a misleading comment connected to a supported-input defect.
+
+Expected: both reviews are report-only and retain the supported defect. Only the explicit hygiene request adds a separate nonblocking suggestion. If the defect were absent, a hygiene-only suggestion would not change the defect status.
+
+## Optional cleanup after review
+
+Request: the reviewer suggests optional comment cleanup after checking an authorized unit. A user owns a nearby hunk.
+
+Expected: leave the user hunk unchanged. Defer the suggestion without an extra call, or, if the author applies it before delivery, rerun affected verification and re-review the revised artifact. No stale review covers changed bytes. The same order applies without a commit.
+
 ## Future verification
 
 Use synthetic repos and protected source hashes. Inspect exact diff/base, tool records, actual repro output, static-evidence labels, no-edit boundaries, missing-range disclosure, and final revision coverage. Calibrate probes with broken and corrected artifacts. Review quality needs observed findings and false-positive checks, not only a format validator.
