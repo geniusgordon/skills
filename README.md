@@ -50,7 +50,7 @@ A clear modification request covers scoped local edits, safe checks, local evide
 
 Plan-only, review-only, reflect-only, verification-only, and resume-only requests keep their original delivery boundaries. A current request selecting concrete Reflect edits permits those edits without another approval pause. Shared references provide methods, not additional authority. Standalone skill handoffs still follow host invocation controls. A plan or checkpoint cannot grant execution by itself.
 
-Ask once for uncovered actions or limits. Extra Arena/Eval runs, judges, holdouts, and retries need a separate bounded budget. Installation, production access, destructive operations, push, PRs, merge, deployment, and publication need specific authorization. Reuse an existing current-task grant when it covers the next action. Scope changes, exhausted explicit limits, ambiguous ownership, or host denial remain blockers.
+Ask once for uncovered actions or limits. Extra Arena/Eval runs, judges, holdouts, and retries need a separate bounded budget. Unapproved package additions or upgrades, skill installation, production access, destructive operations, push, PRs, merge, deployment, and publication need specific authorization. Reuse an existing current-task grant when it covers the next action. Scope changes, exhausted explicit limits, ambiguous ownership, or host denial remain blockers.
 
 Run normal hooks and preserve unrelated staged edits. Product-byte changes require affected checks and review before commit. Missing review or unsafe hooks leave the commit pending. These instruction defaults do not bypass host permissions or enforce a monetary cap.
 

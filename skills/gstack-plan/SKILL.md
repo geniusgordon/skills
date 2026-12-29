@@ -9,7 +9,7 @@ license: MIT
 
 Deliver a design and an executable plan, not the production change. Use the target project's conventions and available tools.
 
-Write only the agreed plan and evidence artifacts, plus permitted isolated scratch prototypes. Preserve production source, user edits, existing services, and shared data. Do not install dependencies, commit, publish, or launch extra model runs without authorization. A request to plan is not permission to implement. Reuse current task grants for covered probes or calls; ask once only for missing scope or limits.
+Write only the agreed plan and evidence artifacts, plus permitted isolated scratch prototypes. Preserve production source, user edits, existing services, and shared data. You can restore locked dependencies for a check. Do not add or upgrade packages, commit, publish, or launch extra model runs without authorization. A request to plan is not permission to implement. Reuse current task grants for covered probes or calls; ask once only for missing scope or limits.
 
 Keep a short checklist with one active step. This workflow does not require Arena, a specific provider, or a session handoff system.
 
@@ -68,6 +68,8 @@ Include these five sections, scaled to the task:
 3. **Work units.** Small verifiable units with dependencies, allowed file or module scope, expected result, and an accountable owner role when delegation matters. Sequence important unknowns before dependent work.
 4. **Verification.** For each unit, name the real surface, command or interaction, preconditions, expected observable result, evidence location, and failure or blocker rule. Separate checks already run from checks proposed for execution. Include regression checks and a final goal-level check; add performance checks only when relevant.
 5. **Gates and first action.** Unresolved decisions, permission requirements, review points, and the first bounded execution action after authorization.
+
+List each new or upgraded package with its version, reason, and the alternative without it. Plan approval covers the listed packages; write `none` when there are none.
 
 Use discoverable project commands and established control tools. If exact selectors, commands, or files remain unknown, name the discovery step and the gate it must satisfy instead of inventing them. Do not call a unit independently landable when it breaks a caller until a later unit; keep those edits atomic or state the dependency.
 

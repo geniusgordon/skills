@@ -9,7 +9,7 @@ license: MIT
 
 Build an instrument to answer a question, not production code. Use available project tools and the host's permitted capabilities. A full plan, multiple variants, and extra agents are not required.
 
-The request permits only scoped disposable work. Do not install dependencies, access production, use paid services, launch extra model calls, commit, publish, or expand scope without authorization. Keep credentials and private data out of shared artifacts. Resolve scratch scope, safe checks, evidence, and owned-resource cleanup once; reuse that current grant without repeated approval.
+The request permits only scoped disposable work. You can restore locked dependencies for the experiment. Ask once before you try new packages, and name the candidates. Install approved candidates only in the scratch location, not in the project manifest. Do not access production, use paid services, launch extra model calls, commit, publish, or expand scope without authorization. Keep credentials and private data out of shared artifacts. Resolve scratch scope, safe checks, evidence, and owned-resource cleanup once; reuse that current grant without repeated approval.
 
 ## 1. Frame the question
 

@@ -7,7 +7,7 @@ license: MIT
 
 # Execute Plan
 
-Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. Each work unit completes implementation, behavior verification, fresh Review, progress update, and a scoped local commit before the next unit starts. Commits remain optional when the user, project, or host forbids them. This does not grant installation, production access, destructive actions, extra model calls, push, PR creation, or publication.
+Turn an authorized plan into checked results. Keep the plan as the work contract, a checkpoint as current state, and evidence as actual observations. Each work unit completes implementation, behavior verification, fresh Review, progress update, and a scoped local commit before the next unit starts. Commits remain optional when the user, project, or host forbids them. Restoring locked dependencies and installing packages that the approved plan names are part of execution. This does not grant other package changes, production access, destructive actions, extra model calls, push, PR creation, or publication.
 
 The main session writes by default. Delegation is optional and uses the host's available tools, current project guidance, and approved budget. No crew tool, fixed provider, scheduler, or orchestrator is required.
 

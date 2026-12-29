@@ -6,7 +6,7 @@ Use a small local probe only when its observation can change the design. Define 
 
 Plan permits only a small, reversible probe within its request. Prefer an existing command with synthetic or copied input. Use isolated scratch state outside production source and keep evidence outside disposable runtime state. Inspect actual output or operated UI state, not a plausible explanation.
 
-Preserve production files, user edits, existing services, and shared data. Ask before installs, production access, destructive actions, paid services, extra model calls, or an expanded experiment. A folder is not a sandbox. If isolation, observation, or a safe limit is unavailable, report the blocker.
+Preserve production files, user edits, existing services, and shared data. Ask once before you try new packages, and name the candidates. Install them only in the scratch location. Ask before production access, destructive actions, paid services, extra model calls, or an expanded experiment. A folder is not a sandbox. If isolation, observation, or a safe limit is unavailable, report the blocker.
 
 Account for owned resources after every attempt, retain useful failed observations, and confirm evidence survives cleanup. A failed probe does not authorize production repairs. A timing sample does not prove a reliable speedup.
 
