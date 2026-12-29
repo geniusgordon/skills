@@ -35,6 +35,16 @@ Completion: a source-supported account of the affected behavior, callers, constr
 
 ## 3. Settle the design
 
+For a change to a data model or shared interface, present a one-page design brief before the full plan:
+
+1. State the general rule behind the request. Treat the requested case as its first instance.
+2. State what each new field or table means, and name the single place that owns each fact. Existing and new cases of the same fact share that place and one lookup. If you recommend a separate legacy path, state its cost and its removal step.
+3. Add a second instance on paper. List every schema, code, and data change it needs.
+4. Compare the smallest diff with the cleanest model. Include the cost to migrate existing callers and data.
+5. Recommend one. Do not reject a model only because existing callers must change.
+
+Stop for the user's choice before you write the full plan.
+
 Write the caller's usage or user journey first. Derive the data shape, interfaces, state ownership, validation, and error behavior from it. Keep responsibilities clear and the exposed interface no larger than needed.
 
 Compare structurally different alternatives when the choice matters. Explain rejected alternatives and accepted tradeoffs; do not invent contenders for an obvious design. A local comparison is not independent model agreement.

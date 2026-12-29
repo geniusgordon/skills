@@ -106,7 +106,7 @@ Invoke Reflect with `/gstack-reflect`, `$gstack-reflect`, or `/skill:gstack-refl
 
 Invoke Create Skill with `/gstack-create-skill <request>`, `$gstack-create-skill <request>`, or `/skill:gstack-create-skill <request>` respectively. Name the purpose or existing target and intended hosts. It reuses an existing skill when appropriate and preserves its invocation policy.
 
-Invoke Plan with `/gstack-plan <request>`, `$gstack-plan <request>`, or `/skill:gstack-plan <request>` respectively. It grounds the project, compares designs when needed, and writes the plan using the project's artifact convention. It does not implement the plan.
+Invoke Plan with `/gstack-plan <request>`, `$gstack-plan <request>`, or `/skill:gstack-plan <request>` respectively. It grounds the project, compares designs when needed, and writes the plan using the project's artifact convention. For a data model or shared interface change, it first presents a one-page design brief and stops for your choice. It does not implement the plan.
 
 Invoke Arena with `/gstack-arena <request>`, `$gstack-arena <request>`, or `/skill:gstack-arena <request>` respectively. Define the artifact and scope. Candidate calls, an optional judge, and retries need an approved bounded budget. Arena selects an artifact; Eval compares workflow behavior.
 
