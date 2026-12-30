@@ -12,7 +12,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-AUTOMATIC_SKILLS = {"gstack-bug-fix", "gstack-prototype", "gstack-research", "gstack-review"}
+AUTOMATIC_SKILLS = {"gstack-bug-fix", "gstack-create-skill", "gstack-prototype", "gstack-research", "gstack-review"}
 
 
 def parse_yaml(text):

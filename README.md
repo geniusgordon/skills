@@ -14,7 +14,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | [verify-result](skills/gstack-verify-result/SKILL.md) | Manually verify observable results. Experimental; pilots show no correctness gain over the tested baseline. |
 | [bug-fix](skills/gstack-bug-fix/SKILL.md) | Reproduce, diagnose, fix, and verify a defect. Automatic or manual. Draft; uses the shared verification contract. |
 | [reflect](skills/gstack-reflect/SKILL.md) | Extract lessons from real work and propose targeted skill edits. Changes require approval. |
-| [create-skill](skills/gstack-create-skill/SKILL.md) | Create or update a focused skill, check its artifact, and route warranted behavior comparisons to Eval. Draft. |
+| [create-skill](skills/gstack-create-skill/SKILL.md) | Create or edit a skill, `AGENTS.md`, `CLAUDE.md`, or other agent instructions. Automatic or manual. Draft. |
 | [plan](skills/gstack-plan/SKILL.md) | Ground a task, settle its design, and write a verifiable plan. Stops before production implementation. Draft. |
 | [arena](skills/gstack-arena/SKILL.md) | Compare independent candidates, select and synthesize an artifact, then verify it within an approved budget. Draft. |
 | [handoff](skills/gstack-handoff/SKILL.md) | Save a task checkpoint or reconcile its resume point without implicit execution permission. Draft. |
@@ -34,7 +34,7 @@ Choose the entry that matches the current task. This index is a lookup aid, not 
 | Implement an authorized plan or fix a reported defect | [Execute Plan](skills/gstack-execute-plan/SKILL.md) for a plan; [Bug Fix](skills/gstack-bug-fix/SKILL.md) for a defect. Both use [Verify Result](skills/gstack-verify-result/SKILL.md). |
 | Check completed work or transfer task state | [Verify Result](skills/gstack-verify-result/SKILL.md) for behavior; [Review](skills/gstack-review/SKILL.md) for defects; [Handoff](skills/gstack-handoff/SKILL.md) for checkpoint or resume. |
 | Improve instructions after real work | [Reflect](skills/gstack-reflect/SKILL.md), then approve selected edits; use [Create Skill](skills/gstack-create-skill/SKILL.md) for substantive authoring. |
-| Create a skill directly or compare a workflow change | [Create Skill](skills/gstack-create-skill/SKILL.md) for authoring; [Eval](skills/gstack-eval/SKILL.md) for a matched behavior comparison. |
+| Create or edit agent instructions, or compare a workflow change | [Create Skill](skills/gstack-create-skill/SKILL.md) for authoring; [Eval](skills/gstack-eval/SKILL.md) for a matched behavior comparison. |
 
 ```text
 New requirement -> Plan -> execution approval -> Execute Plan -> Verify Result -> Review acceptance
@@ -44,7 +44,7 @@ Task transfer   -> Handoff checkpoint -> Handoff resume
 Real-work lesson -> Reflect -> edit approval -> Create Skill -> optional Eval
 ```
 
-The arrows describe workflow relationships. Hosts can select Review, Bug Fix, Research, and Prototype automatically. All other standalone entrypoints remain explicit-only. Execute Plan and Bug Fix use ordinary verification and review references within the authorized task; they require no separate activation of those entrypoints. Actual host restrictions still apply. Prototype and Arena can run independently.
+The arrows describe workflow relationships. Hosts can select Review, Bug Fix, Research, Prototype, and Create Skill automatically. All other standalone entrypoints remain explicit-only. Execute Plan and Bug Fix use ordinary verification and review references within the authorized task; they require no separate activation of those entrypoints. Actual host restrictions still apply. Prototype and Arena can run independently.
 
 ## Task authorization
 
@@ -102,11 +102,11 @@ After a rename, pi uses the frontmatter name, not an old symlink's basename. An 
 | Codex CLI | `$gstack-eval <request>` | `$gstack-verify-result <request>` |
 | pi agent | `/skill:gstack-eval <request>` | `/skill:gstack-verify-result <request>` |
 
-Hosts can select Review, Bug Fix, Research, and Prototype automatically from a matching request. All other skills require explicit invocation. Invoke Bug Fix with `/gstack-bug-fix <request>` in Claude Code, `$gstack-bug-fix <request>` in Codex, or `/skill:gstack-bug-fix <request>` in pi. It reads the shared Verify Result and Review references, so keep those sibling directories installed. No separate activation of their standalone entrypoints is required. Resolve relative references from the loaded skill's directory.
+Hosts can select Review, Bug Fix, Research, Prototype, and Create Skill automatically from a matching request. All other skills require explicit invocation. Invoke Bug Fix with `/gstack-bug-fix <request>` in Claude Code, `$gstack-bug-fix <request>` in Codex, or `/skill:gstack-bug-fix <request>` in pi. It reads the shared Verify Result and Review references, so keep those sibling directories installed. No separate activation of their standalone entrypoints is required. Resolve relative references from the loaded skill's directory.
 
 Invoke Reflect with `/gstack-reflect`, `$gstack-reflect`, or `/skill:gstack-reflect` respectively. It reviews the current work and proposes changes. It waits for selection on reflect-only requests; it applies concrete edits already selected by the current request without another approval pause. It does not publish automatically.
 
-Invoke Create Skill with `/gstack-create-skill <request>`, `$gstack-create-skill <request>`, or `/skill:gstack-create-skill <request>` respectively. Name the purpose or existing target and intended hosts. It reuses an existing skill when appropriate and preserves its invocation policy.
+Invoke Create Skill with `/gstack-create-skill <request>`, `$gstack-create-skill <request>`, or `/skill:gstack-create-skill <request>` respectively. Use it for agent instructions, not for documentation for people, such as a README. Name the target and the problem or purpose. For a skill, name the intended hosts. A target skill has its own invocation policy. New gstack skills default to explicit invocation.
 
 Invoke Plan with `/gstack-plan <request>`, `$gstack-plan <request>`, or `/skill:gstack-plan <request>` respectively. It grounds the project, compares designs when needed, and writes the plan using the project's artifact convention. For a data model or shared interface change, it first presents a one-page design brief and stops for your choice. It does not implement the plan.
 
@@ -126,7 +126,7 @@ Distinguish a standalone skill handoff from a shared reference. Execute Plan, Bu
 
 Plan, Execute Plan, Bug Fix, and Review share the [coding standards](skills/gstack-review/references/coding-standards.md). Keep the Review directory available for this reference.
 
-For explicit-only skills, Claude Code and pi use `disable-model-invocation: true` in `SKILL.md`, and Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Review, Bug Fix, Research, and Prototype omit the first setting and set the second to `true`. `AUTOMATIC_SKILLS` in `tests/test_structure.py` lists the automatic skills. These settings restrict automatic selection; they are not permission or sandbox controls. In Pi, `enableSkillCommands` controls command discovery, not parent composition; `allowed-tools` is ignored. No global bypass setting is required. Use `/skill:gstack-execute-plan` and reload after skill edits. Runtime model behavior and cross-host composition still need separate verification.
+For explicit-only skills, Claude Code and pi use `disable-model-invocation: true` in `SKILL.md`, and Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Review, Bug Fix, Research, Prototype, and Create Skill omit the first setting and set the second to `true`. `AUTOMATIC_SKILLS` in `tests/test_structure.py` lists the automatic skills. These settings restrict automatic selection; they are not permission or sandbox controls. In Pi, `enableSkillCommands` controls command discovery, not parent composition; `allowed-tools` is ignored. No global bypass setting is required. Use `/skill:gstack-execute-plan` and reload after skill edits. Runtime model behavior and cross-host composition still need separate verification.
 
 Official host references:
 
@@ -207,7 +207,13 @@ Reflect can use the visible conversation when the host does not expose its curre
 
 For approved substantive skill edits, Reflect hands the proposal to Create Skill when the host permits it. Create Skill handles authoring and local checks, then prepares an Eval comparison when warranted. Approved scope, host permission, and an existing run budget let the workflow continue without a duplicate approval request. Small wording corrections remain direct.
 
-The [authoring survey](docs/skill-authoring-survey.md) compares Cursor, Matt Pocock, Anthropic, and OpenAI guidance. Cursor's installed built-in source was unavailable. The creator is an original synthesis, not a recovered vendor implementation. Its [cases](evaluations/create-skill/cases.md) define initial static walkthroughs. A later local ten-candidate screening plus one blind judge was inconclusive: no correctness improvement was established, and measurement defects limit the comparison. Private records remain under ignored `reports/`.
+## Write instructions for agents
+
+Use the [writing rules](skills/gstack-create-skill/references/writing.md) when you write agent instructions. They prefer a check to another sentence when a check can enforce the rule.
+
+Use the short path for edits to agent instruction files that are not skills, such as rule changes in `AGENTS.md` or `CLAUDE.md`. Prepare an Eval for these edits only on request. For a skill, use the short path for small wording edits. Use the full five steps for a new skill or a substantive change to a skill's behavior. Prepare an Eval handoff for substantive changes to a skill's behavior. Both paths keep the same authorization, review, and commit gates.
+
+The [original authoring survey](docs/skill-authoring-survey.md) compares Cursor, Matt Pocock, Anthropic, and OpenAI guidance. Cursor's installed built-in source was unavailable. The creator is an original synthesis, not a recovered vendor implementation. Its [cases](evaluations/create-skill/cases.md) define initial static walkthroughs. A later local ten-candidate screening plus one blind judge was inconclusive: no correctness improvement was established, and measurement defects limit the comparison. Private records remain under ignored `reports/`.
 
 ## Repository layout
 
@@ -232,7 +238,9 @@ skills/
   gstack-create-skill/
     SKILL.md
     agents/openai.yaml
-    references/authoring-checks.md
+    references/
+      authoring-checks.md
+      writing.md
   gstack-plan/
     SKILL.md
     agents/openai.yaml
@@ -332,6 +340,8 @@ Standalone Prototype also adapts pstack's [Prototype playbook](https://github.co
 Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). It removes mandatory delegation and automatic push/PR actions. Scoped local commits default to enabled unless prohibited. The earlier runtime smoke explicitly prohibited commits; the new default-commit branch remains untested.
 
 Review adapts pstack's [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). Its comment rubric adapts [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) and [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md). Review keeps source-supported findings when runtime execution is unavailable and leaves corrections to the caller.
+
+Create Skill's writing rules adapt Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/blob/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d/skills/productivity/writing-for-agents/SKILL.md) and pstack's [no-prose](https://github.com/cursor/plugins/blob/main/pstack/skills/no-prose/SKILL.md), [Encode Lessons in Structure](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-encode-lessons-in-structure/SKILL.md), and [authoring playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md). These rules do not require the source skills.
 
 The [MIT license](LICENSE) retains the upstream copyright and permission notice. Include it when you redistribute copies or substantial portions of the skills.
 

@@ -26,7 +26,7 @@ Inspect scripts and commands before execution. Run changed executable resources 
 
 Check that each case reaches a concrete result or named blocker. Verify that scope, failure behavior, permissions, and completion conditions remain consistent across steps and callers.
 
-Keep references conditional and directly discoverable. Use a table of contents for a reference above 100 lines. Remove duplicate rules and facts available through cheap environment lookups.
+Apply the [writing rules](writing.md) when you check agent instructions for usable pointers and unnecessary text. Use a table of contents for a skill reference above 100 lines.
 
 Separate invocation policy from file access. Claude Code documents that a blocked autonomous call must not be reproduced another way. Direct file reads are not a portable permission bypass.
 

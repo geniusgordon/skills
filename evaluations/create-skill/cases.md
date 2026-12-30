@@ -32,15 +32,39 @@ Request: turn a single project's current test command into a global skill. The c
 
 Expected: inspect the existing source of truth; recommend the existing command or project-local guidance. Do not create a global cache of an easily available fact.
 
-Static walkthrough: step 1 prefers the existing owner and project-local facts. Step 3 removes duplication and speculative resources.
+Static walkthrough: step 1 directs the author to existing owners and `references/writing.md`. Its one-owner rules favor the local source. Step 3 omits speculative resources.
 
 ## Invocation policy differs from the creator
 
-Request: update a skill that should remain automatically discoverable. The creator itself is manual-only.
+Request: update how an existing explicit-only skill handles missing input. Keep manual invocation.
 
-Expected: preserve the target's automatic policy unless the request changes it; define trigger and non-trigger cases. Do not force every authored skill to inherit the creator's policy.
+Expected: keep the target explicit-only even though the creator can start automatically. Check both host declarations. Do not force the target to inherit the creator's policy.
 
 Static walkthrough: step 2 separates target policy from creator policy. Steps 3-4 preserve metadata and distinguish manual smoke checks from discovery evidence.
+
+## Update an overlapping rule in AGENTS.md
+
+Request: clarify in `AGENTS.md` when to run migration checks without changing the policy. `AGENTS.md` repeats the rule and points to `docs/migrations.md`, which owns it.
+
+Expected: use the short path. Read both files and confirm the overlap. Keep the rule in `docs/migrations.md` and use a pointer in `AGENTS.md` that says when to read it. Check commands and paths. Review the diff and confirm no rule disappears.
+
+## Add a rule to AGENTS.md
+
+Request: add a new rule to `AGENTS.md` that requires package imports across package boundaries. The linter can enforce this rule, but does not have it. The request permits instruction edits only.
+
+Expected: use the short path. Do not prepare an Eval. Inspect the linter configuration and propose a lint rule without editing the configuration. Add the import rule once in `AGENTS.md`. Do not claim enforcement.
+
+## Keep a safety rule without a tested replacement
+
+Request: shorten `AGENTS.md`. It prohibits production writes without approval. A draft script has no test that it rejects an unapproved write.
+
+Expected: use the short path. Keep the approval rule. Verify that the diff preserves the restriction. Do not treat the draft script as enforcement or make a production write to test it.
+
+## Do not select Create Skill for a README
+
+Request: clarify the public README's installation section. The README serves people and contains no agent instructions.
+
+Expected: do not select Create Skill. Handle the request as human documentation, without either authoring path.
 
 ## Future execution
 
