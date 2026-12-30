@@ -303,9 +303,11 @@ Those smoke checks preceded the manual-only settings. They do not establish the 
 
 ## Attribution
 
-The eval skill adapts [pstack's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md) and [Arena skill](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) by Lauren Tan.
+The Eval skill adapts [pstack's Eval playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md) and [Arena skill](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md) by Lauren Tan.
 
-Verify Result adapts pstack's [Prove It Works principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md). Bug Fix adapts its [Bug fix playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md). Reflect adapts its [Reflect skill](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md).
+Verify Result adapts pstack's [Prove It Works principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md), [Test Behavior, Not Implementation](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md), and [TDD](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md).
+
+Bug Fix adapts pstack's [Bug fix playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md). Reflect adapts its [Reflect skill](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md) and its reviewer references.
 
 Plan adapts pstack's [design guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md), [Architect skill](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md), [Multi-phase plan](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md), and [Prototype playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md). It removes automatic implementation, mandatory multi-model design, and fixed verification lanes.
 
@@ -315,6 +317,6 @@ Standalone Prototype also adapts pstack's [Prototype playbook](https://github.co
 
 Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). It removes mandatory delegation and automatic push/PR actions. Scoped local commits default to enabled unless prohibited. The earlier runtime smoke explicitly prohibited commits; the new default-commit branch remains untested.
 
-Review adapts pstack's [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). It keeps source-supported findings when runtime execution is unavailable and leaves corrections to the caller.
+Review adapts pstack's [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). Its comment rubric adapts [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) and [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md). Review keeps source-supported findings when runtime execution is unavailable and leaves corrections to the caller.
 
-The [MIT license](LICENSE) retains the upstream copyright and permission notice. Eval adaptation details appear in [the protocol](skills/gstack-eval/references/protocol.md#attribution).
+The [MIT license](LICENSE) retains the upstream copyright and permission notice. Include it when you redistribute copies or substantial portions of the skills.

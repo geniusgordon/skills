@@ -60,9 +60,3 @@ For an intermittent defect, report attempts and remaining uncertainty. A finite 
 After verification, obtain the unit's fresh review. Request Coding hygiene for owned application-code hunks in that same review. Correct accepted in-scope findings, rerun affected checks, and obtain necessary affected-scope re-review under any explicit limits and the convergence rules. Commit only after both gates clear; report the SHA and review status. Missing review evidence, an unresolved blocker, or an exhausted explicit limit leaves the commit pending.
 
 Completion: final-artifact evidence establishes the result, or the report explicitly states failure or missing evidence.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed [pstack Bug fix playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/bug-fix.md). The upstream notice appears in `../../LICENSE`.
-
-This version removes mandatory delegation, model routing, Cursor controls, and automatic PR creation. It retains reproduction, causal evidence, scoped fixes, and direct verification.

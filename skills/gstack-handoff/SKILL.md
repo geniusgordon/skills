@@ -68,9 +68,3 @@ Continue production work only when the current request and host permissions auth
 Update the checkpoint only when note writes are authorized and task identity matches. Preserve relevant prior evidence and distinguish new observations from historical claims. Keep the plan unchanged unless its contract needs an independently authorized change.
 
 Completion: a checked resume summary or permitted continuation at the verified resume point, without implied new grants.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Pause safely](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/pause-safely.md) and [Session pickup](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/session-pickup.md) playbooks. The upstream notice appears in `../../LICENSE`.
-
-This version replaces mandatory WIP commits and worker cancellation with explicit authorization, distinguishes live snapshots from pauses, and verifies current state before continuation.

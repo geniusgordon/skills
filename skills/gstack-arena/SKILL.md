@@ -68,9 +68,3 @@ If verification fails, identify whether the brief, base, or graft caused it. Mak
 Report the artifact path or revision, base and selection reasons, grafts and rejections, candidate outcomes, judge status, checks actually run, resource use where available, and remaining limits. Stop at the requested deliverable. Clean up only owned resources under the agreed lifecycle; preserve evidence and disclose resources left active.
 
 Completion: a selected artifact with final evidence and an honest verdict, or an explicit failure or blocker. Arena alone proves no general skill improvement.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Arena skill](https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md). The upstream notice appears in `../../LICENSE`.
-
-This version removes fixed models, implicit replacement calls, and host-specific tools. It adds explicit resource approval, honest single-candidate outcomes, and complete evidence packets.

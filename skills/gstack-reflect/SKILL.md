@@ -76,9 +76,3 @@ Run available structural checks and a relevant local check. A wording change is 
 Complete fresh review and necessary affected-scope re-reviews under any explicit limits and the convergence rules. Reuse the creator's current-artifact review and commit when they already cover the unit; do not duplicate them. Commit only after checks and review clear. Report the SHA, changed paths, actual checks, review coverage, uncertainty, and unselected proposals.
 
 Completion: approved edits only, with validation evidence and honest limits.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed [pstack Reflect skill](https://github.com/cursor/plugins/blob/main/pstack/skills/reflect/SKILL.md) and its reviewer references. The upstream notice appears in `../../LICENSE`.
-
-This version replaces mandatory multi-model review with three review lenses. It removes Cursor transcript paths, fixed model routing, automatic backlog publication, and create-skill dependencies.

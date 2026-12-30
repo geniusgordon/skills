@@ -118,7 +118,6 @@ class StructureTests(unittest.TestCase):
                 self.assertIn("explicit standalone entrypoint", wrapper)
                 self.assertTrue(contract.startswith(heading + "\n"))
                 self.assertNotIn("\n---\nname:", contract)
-                self.assertIn("../../../LICENSE", contract)
         for name in ("gstack-execute-plan", "gstack-bug-fix", "gstack-create-skill"):
             body = (ROOT / "skills" / name / "SKILL.md").read_text()
             with self.subTest(caller=name):

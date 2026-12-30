@@ -51,7 +51,3 @@ Report the user-visible result first. Include the artifact or revision, checks a
 Keep a small check's evidence in the reply. Save larger evidence in a local artifact and give its path. Redact secrets and private data. Commit evidence only when the task needs a durable audit trail.
 
 If anything remains open, give one concrete next action. Never claim completion from confidence or self-report alone.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed [pstack Prove It Works principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-prove-it-works/SKILL.md). The upstream notice appears in `../../../LICENSE`.

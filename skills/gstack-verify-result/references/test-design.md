@@ -8,7 +8,3 @@ Use this reference to decide what belongs in a maintained test suite. Verify Res
 4. Before weakening or removing assertions, merging cases, or deleting cases, identify the remaining check for each distinct regression. Preserve unique protection or replace it in the same change. A one-off real-surface check can serve as delivery evidence without entering the maintained suite. Keep it repeatable when practical. When claiming a CI speedup, measure the affected check or job under comparable conditions. Do not infer speed from test count or use speed alone to justify lost coverage.
 
 Keep the rationale in the existing review brief when a maintained case is added or protection moves: the regression, why the closest existing case is insufficient or where the protection moved, and why the chosen layer fits. No separate document is required.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Test Behavior, Not Implementation](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) and [TDD](https://github.com/cursor/plugins/blob/main/pstack/skills/tdd/SKILL.md). The upstream notice appears in `../../../LICENSE`.

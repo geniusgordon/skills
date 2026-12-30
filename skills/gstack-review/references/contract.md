@@ -74,9 +74,3 @@ After author changes, earlier findings and clear results cover only the reviewed
 Do not silently rewrite a prior report or present a new head as reviewed without evidence. End with one next action when a finding, missing input, or re-review remains open.
 
 Completion: the report's coverage and follow-up remain tied to the actual reviewed state, not a stale verdict.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). The comment rubric also adapts [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) and [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md). The upstream notice appears in `../../../LICENSE`.
-
-This version defaults to one reviewer, preserves source-supported findings without runtime access, and separates report-only review from correction and final behavioral verification.

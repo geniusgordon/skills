@@ -82,9 +82,3 @@ Report the user-visible result, completed versus pending scope, artifact/revisio
 Stop at the authorized delivery boundary. Report local commits separately from remote delivery. Push, PR creation, merge, deploy, publication, cleanup of shared resources, or another plan phase requires permission unless already explicitly covered. Account for owned live resources without unauthorized termination.
 
 Completion: final goal-level evidence or an explicit partial, failed, or unverified handback, with no implicit expansion of authority.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Feature playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/feature.md), [verifiable-unit principle](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-sequence-verifiable-units/SKILL.md), and [Figure it out](https://github.com/cursor/plugins/blob/main/pstack/skills/figure-it-out/SKILL.md). The upstream notice appears in `../../LICENSE`.
-
-This version removes mandatory delegation, model choices, automatic push and PR creation. It defaults to verified scoped local commits unless prohibited and uses existing verification and handoff contracts without a host-specific execution dependency.

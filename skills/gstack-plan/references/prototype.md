@@ -19,7 +19,3 @@ Do not read and reproduce a blocked manual-only sibling workflow as a workaround
 ## Feed the plan
 
 Record the observation, its inputs and evidence path, decision consequence, environmental limits, and remaining uncertainty. Separate executed evidence from proposed checks. Stop at the plan; scratch code is not shippable implementation.
-
-## Origin
-
-The planning boundary adapts pstack's MIT-licensed [Prototype playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md) by Lauren Tan. Detailed standalone instructions live in Prototype; this adapter keeps planning probes scoped and independent of sibling installation.

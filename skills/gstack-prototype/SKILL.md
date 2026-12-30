@@ -62,9 +62,3 @@ Deliver a short experiment note or reply with the question, scope, method, obser
 Stop at the experiment result. Do not promote the prototype into production, install it, or automatically route to implementation. A later request owns the real build.
 
 Completion: inspected evidence survives cleanup, owned resources are accounted for, and the result remains explicitly experimental.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [Prototype playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/prototype.md). The upstream notice appears in `../../LICENSE`.
-
-This version removes automatic implementation routing and unconditional external dependencies. It retains scoped empirical work with explicit observation, isolation, resource, and cleanup limits.

@@ -86,9 +86,3 @@ Report the plan path, design choice, checks actually performed, open gates, and 
 Stop after delivery. Do not start implementation, merge, or automatically route to an execution skill. A later authorized request owns execution.
 
 Completion: a checked plan with honest evidence and an explicit stop before production work.
-
-## Origin
-
-Adapted from Lauren Tan's MIT-licensed pstack [design guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/04-design.md), [Architect skill](https://github.com/cursor/plugins/blob/main/pstack/skills/architect/SKILL.md), and [Multi-phase plan](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md).
-
-This version removes mandatory multi-model design, fixed plan storage, automatic implementation, and fixed live-verification lanes. The upstream notice appears in `../../LICENSE`.

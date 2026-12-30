@@ -43,14 +43,3 @@ Locate records through the host's documented facilities or explicit run output. 
 Keep raw records local unless the user approves publication. Redact secrets, private inputs, and unrelated information before sharing. Give the judge sanitized artifact copies rather than raw metadata when metadata reveals model or variant identity.
 
 Usage and transcript formats differ by host. Record unknown values as unavailable. A missing transcript limits process claims; it does not erase executable outcome evidence.
-
-## Attribution
-
-Adapted from pstack's Eval playbook by Lauren Tan, licensed under MIT:
-
-- https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/eval.md
-- https://github.com/cursor/plugins/blob/main/pstack/skills/arena/SKILL.md
-
-The adaptation removes Cursor-specific delegation, model defaults, and transcript paths. It adds matched baseline comparisons, resource approval, host capability checks, holdouts, and explicit inconclusive outcomes.
-
-The upstream copyright and license notice live in `../../../LICENSE`, relative to this file.
