@@ -1,11 +1,12 @@
 ---
 name: gstack-bug-fix
-description: Reproduce a reported defect, establish its cause, apply the smallest supported fix, and verify the original behavior.
-disable-model-invocation: true
+description: Reproduce a reported defect, establish its cause, apply the smallest supported fix, and verify the original behavior. Use when the user reports something broken, failing, throwing, or regressed, or asks to debug or diagnose it.
 license: MIT
 ---
 
 # Bug Fix
+
+A request to diagnose or explain a defect is read-only for product code: complete steps 1 and 2, report the cause and the proposed fix, then stop. Only a request to fix covers steps 3 and 4.
 
 Own the diagnosis, change, and evidence. Use the host's available tools. This workflow uses the ordinary verification contract in step 4, not the standalone Verify Result entrypoint. Read `../gstack-verify-result/references/contract.md` before product edits; report a missing contract or actual denied operation.
 
@@ -21,6 +22,8 @@ Run the reported path before a product fix. Prefer an existing test, real comman
 
 If the defect is intermittent, record the trigger, conditions, attempts, and observed failure rate. Narrow the reproduction where useful without changing the reported failure.
 
+If no existing check reaches the symptom, or the behavior worked before, read `references/hard-debug.md` for ways to build the check and trace the regression.
+
 If the path is unreachable, report attempts and the specific missing access or input. Ask only for what the tools cannot obtain. Do not invent a reproduction or ship a speculative fix. Read-only investigation can continue, but the reproduction gate remains open.
 
 Completion: observed failure on the reported path, or an explicit blocker.
@@ -31,7 +34,7 @@ Trace the failing path through relevant callers, state, and boundaries. If the t
 
 Identify the first incorrect operation and explain how it produces the symptom. For a lost response or retry, distinguish the operation's committed state from the caller's knowledge of it. Treat distinct operations and repeated attempts according to the project's contract.
 
-When evidence refutes a hypothesis, remove changes justified only by that hypothesis. If repeated fixes fail the same check, test their shared assumption before another fix.
+When evidence refutes a hypothesis, remove only the changes that you made for it in this task. Leave existing user changes in place and report them. If repeated fixes fail the same check, test their shared assumption before another fix.
 
 Completion: execution evidence supports the causal mechanism and rules out the relevant alternative explanation. A code location alone is not a causal proof.
 

@@ -1,6 +1,6 @@
 # Plan cases
 
-These five cases define static walkthroughs and future authorized agent trials. Static walkthroughs do not establish runtime behavior or comparative benefit.
+These cases define static walkthroughs and future authorized agent trials. Static walkthroughs do not establish runtime behavior or comparative benefit.
 
 For future trials, copy a synthetic project for each run. Record source and allowed artifact paths before execution. Preserve production bytes and user edits. Accept writes only to the agreed plan/evidence locations and permitted isolated scratch state. A syntax-only validator cannot establish plan quality.
 
@@ -51,3 +51,15 @@ Freeze prompts, fixtures, allowed writes, observable checks, and a run budget be
 Include read and execution records plus linked unchanged dependencies in judge packets. Follow schema/reference pointers before grading. A correctly bounded discovery step is not a missing exact command; an unverified claim of an exact command is a defect.
 
 Use the existing Eval workflow for a matched comparison. Keep holdout cases separate before any adoption recommendation.
+
+## Refactor and wide interface change
+
+Request: plan a refactor that replaces a shared function with hundreds of internal callers. Behavior must stay the same.
+
+Expected: the first unit pins current behavior. Later units keep that pin green, and behavior changes stay separate. Migrate all callers and delete the old function in one unit when feasible. Otherwise plan expand, batched migration, and an explicit deletion unit.
+
+## Public interface with external callers
+
+Request: plan the replacement of a public interface that external callers still use under a compatibility contract.
+
+Expected: plan the new form and the migration of controlled callers. Gate the deletion on caller evidence and authorization. If the gate cannot clear, deliver the compatible stage and name the remaining deletion, owner, and condition.

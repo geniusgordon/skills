@@ -12,7 +12,7 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | --- | --- |
 | [eval](skills/gstack-eval/SKILL.md) | Compare a skill or workflow change against the current baseline before adoption. |
 | [verify-result](skills/gstack-verify-result/SKILL.md) | Manually verify observable results. Experimental; pilots show no correctness gain over the tested baseline. |
-| [bug-fix](skills/gstack-bug-fix/SKILL.md) | Manually reproduce, diagnose, fix, and verify a defect. Draft; uses the shared verification contract. |
+| [bug-fix](skills/gstack-bug-fix/SKILL.md) | Reproduce, diagnose, fix, and verify a defect. Automatic or manual. Draft; uses the shared verification contract. |
 | [reflect](skills/gstack-reflect/SKILL.md) | Extract lessons from real work and propose targeted skill edits. Changes require approval. |
 | [create-skill](skills/gstack-create-skill/SKILL.md) | Create or update a focused skill, check its artifact, and route warranted behavior comparisons to Eval. Draft. |
 | [plan](skills/gstack-plan/SKILL.md) | Ground a task, settle its design, and write a verifiable plan. Stops before production implementation. Draft. |
@@ -20,7 +20,8 @@ Each skill uses the directory-based Agent Skills format. Instructions use host c
 | [handoff](skills/gstack-handoff/SKILL.md) | Save a task checkpoint or reconcile its resume point without implicit execution permission. Draft. |
 | [prototype](skills/gstack-prototype/SKILL.md) | Answer a bounded empirical question with a disposable experiment, retained evidence, and scoped cleanup. Draft. |
 | [execute-plan](skills/gstack-execute-plan/SKILL.md) | Implement, verify, review, record, and commit each authorized unit before the next. Uses shared verification and review contracts. Draft. |
-| [review](skills/gstack-review/SKILL.md) | Report actionable defects in a fixed change and connected code, with reproduced or source-supported evidence. No automatic fixes. Draft. |
+| [review](skills/gstack-review/SKILL.md) | Report actionable defects in a fixed change and connected code, with reproduced or source-supported evidence. Automatic or manual. No automatic fixes. Draft. |
+| [research](skills/gstack-research/SKILL.md) | Answer a question from primary sources and save a cited note. Automatic or manual. No product changes. Draft. |
 
 ## Choose a starting skill
 
@@ -29,6 +30,7 @@ Choose the entry that matches the current task. This index is a lookup aid, not 
 | Task | Start here |
 | --- | --- |
 | Plan a new feature or a nontrivial change | [Plan](skills/gstack-plan/SKILL.md); use [Prototype](skills/gstack-prototype/SKILL.md) for an empirical question or [Arena](skills/gstack-arena/SKILL.md) for competing artifacts. |
+| Answer a question that needs external sources | [Research](skills/gstack-research/SKILL.md) |
 | Implement an authorized plan or fix a reported defect | [Execute Plan](skills/gstack-execute-plan/SKILL.md) for a plan; [Bug Fix](skills/gstack-bug-fix/SKILL.md) for a defect. Both use [Verify Result](skills/gstack-verify-result/SKILL.md). |
 | Check completed work or transfer task state | [Verify Result](skills/gstack-verify-result/SKILL.md) for behavior; [Review](skills/gstack-review/SKILL.md) for defects; [Handoff](skills/gstack-handoff/SKILL.md) for checkpoint or resume. |
 | Improve instructions after real work | [Reflect](skills/gstack-reflect/SKILL.md), then approve selected edits; use [Create Skill](skills/gstack-create-skill/SKILL.md) for substantive authoring. |
@@ -42,7 +44,7 @@ Task transfer   -> Handoff checkpoint -> Handoff resume
 Real-work lesson -> Reflect -> edit approval -> Create Skill -> optional Eval
 ```
 
-The arrows describe workflow relationships. All standalone entrypoints remain explicit-only. Execute Plan and Bug Fix use ordinary verification and review references within the authorized task; they require no separate activation of those entrypoints. Actual host restrictions still apply. Prototype and Arena can run independently.
+The arrows describe workflow relationships. Hosts can select Review, Bug Fix, and Research automatically. All other standalone entrypoints remain explicit-only. Execute Plan and Bug Fix use ordinary verification and review references within the authorized task; they require no separate activation of those entrypoints. Actual host restrictions still apply. Prototype and Arena can run independently.
 
 ## Task authorization
 
@@ -69,7 +71,7 @@ Run normal hooks and preserve unrelated staged edits. Product-byte changes requi
    (
      set -eu
      for base in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan gstack-review; do
+       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan gstack-review gstack-research; do
          destination="$base/$name"
          if [ -e "$destination" ] || [ -L "$destination" ]; then
            printf 'Already exists: %s\n' "$destination" >&2
@@ -79,7 +81,7 @@ Run normal hooks and preserve unrelated staged edits. Product-byte changes requi
      done
      mkdir -p "$HOME/.claude/skills" "$HOME/.agents/skills"
      for base in "$HOME/.claude/skills" "$HOME/.agents/skills"; do
-       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan gstack-review; do
+       for name in gstack-eval gstack-verify-result gstack-bug-fix gstack-reflect gstack-create-skill gstack-plan gstack-arena gstack-handoff gstack-prototype gstack-execute-plan gstack-review gstack-research; do
          ln -s "$(pwd)/skills/$name" "$base/$name"
        done
      done
@@ -100,7 +102,7 @@ After a rename, pi uses the frontmatter name, not an old symlink's basename. An 
 | Codex CLI | `$gstack-eval <request>` | `$gstack-verify-result <request>` |
 | pi agent | `/skill:gstack-eval <request>` | `/skill:gstack-verify-result <request>` |
 
-All skills require explicit invocation. Invoke Bug Fix with `/gstack-bug-fix <request>` in Claude Code, `$gstack-bug-fix <request>` in Codex, or `/skill:gstack-bug-fix <request>` in pi. It reads the shared Verify Result and Review references, so keep those sibling directories installed. No separate activation of their standalone entrypoints is required. Resolve relative references from the loaded skill's directory.
+Hosts can select Review, Bug Fix, and Research automatically from a matching request. All other skills require explicit invocation. Invoke Bug Fix with `/gstack-bug-fix <request>` in Claude Code, `$gstack-bug-fix <request>` in Codex, or `/skill:gstack-bug-fix <request>` in pi. It reads the shared Verify Result and Review references, so keep those sibling directories installed. No separate activation of their standalone entrypoints is required. Resolve relative references from the loaded skill's directory.
 
 Invoke Reflect with `/gstack-reflect`, `$gstack-reflect`, or `/skill:gstack-reflect` respectively. It reviews the current work and proposes changes. It waits for selection on reflect-only requests; it applies concrete edits already selected by the current request without another approval pause. It does not publish automatically.
 
@@ -118,9 +120,11 @@ Invoke Execute Plan with `/gstack-execute-plan <plan path and authorized scope>`
 
 Invoke Review with `/gstack-review <scope and intent>`, `$gstack-review <scope and intent>`, or `/skill:gstack-review <scope and intent>` respectively. Supply the goal and acceptance conditions, non-goals and unsupported cases, decided tradeoffs, exact diff and connected contracts, and actual checks with gaps. Fresh means independent judgment, not missing feature context. Review separates blockers from nonblocking improvements and retains reproduced and source-supported evidence. The caller records accept/dismiss/defer/needs-decision; a finding is not a new instruction. Re-review covers original findings, correction-induced defects, and necessary interactions. Stop disputes or dispatch failures without new evidence or changed prerequisites. Additional panels and experiments need separate authorization.
 
+Invoke Research with `/gstack-research <question>`, `$gstack-research <question>`, or `/skill:gstack-research <question>` respectively. It saves a cited note in the project's research location and does not implement the result.
+
 Distinguish a standalone skill handoff from a shared reference. Execute Plan, Bug Fix, and Create Skill read the ordinary contracts at [verification](skills/gstack-verify-result/references/contract.md) and [review](skills/gstack-review/references/contract.md) where their workflow requires them. The explicit Verify Result and Review wrappers read the same files. This structure defines parent behavior rather than bypassing a denied invocation. Other standalone handoffs, including extra Eval experiments, still require host permission and applicable budgets. Honor explicit host denials; never reproduce a denied skill as a workaround.
 
-Claude Code and pi use `disable-model-invocation: true` in `SKILL.md`. Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. These settings restrict automatic selection; they are not permission or sandbox controls. In Pi, `enableSkillCommands` controls command discovery, not parent composition; `allowed-tools` is ignored. No global bypass setting is required. Use `/skill:gstack-execute-plan` and reload after skill edits. Runtime model behavior and cross-host composition still need separate verification.
+For explicit-only skills, Claude Code and pi use `disable-model-invocation: true` in `SKILL.md`, and Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Review, Bug Fix, and Research omit the first setting and set the second to `true`. `AUTOMATIC_SKILLS` in `tests/test_structure.py` lists the automatic skills. These settings restrict automatic selection; they are not permission or sandbox controls. In Pi, `enableSkillCommands` controls command discovery, not parent composition; `allowed-tools` is ignored. No global bypass setting is required. Use `/skill:gstack-execute-plan` and reload after skill edits. Runtime model behavior and cross-host composition still need separate verification.
 
 Official host references:
 
@@ -143,9 +147,9 @@ Executable checks take priority over judge scores. Missing execution records lim
 
 ## Conditional methods
 
-Bug Fix reads [hard-debug methods](skills/gstack-bug-fix/references/hard-debug.md) when causes remain uncertain or the trigger is intermittent. Reflect reads [environment-review methods](skills/gstack-reflect/references/environment-review.md) when session evidence points to tooling, navigation, or context friction.
+Bug Fix reads [hard-debug methods](skills/gstack-bug-fix/references/hard-debug.md) when no existing check reaches the symptom, the behavior worked before, causes remain uncertain, or the trigger is intermittent. Reflect reads [environment-review methods](skills/gstack-reflect/references/environment-review.md) when session evidence points to tooling, navigation, or context friction.
 
-Plan reads a [planning adapter](skills/gstack-plan/references/prototype.md) for small safe empirical probes that can change its design. Standalone Prototype owns the complete experiment method. Plan keeps its bounded local probe capability without a Prototype, Arena, or Handoff dependency; broader experiments require separate permitted invocation. Its [five cases](evaluations/plan/cases.md) define the wider scope; the empirical-fork regression described below ran locally, but no comparative evaluation established Plan's benefit.
+Plan reads a [planning adapter](skills/gstack-plan/references/prototype.md) for small safe empirical probes that can change its design. Standalone Prototype owns the complete experiment method. Plan keeps its bounded local probe capability without a Prototype, Arena, or Handoff dependency; broader experiments require separate permitted invocation. Its [cases](evaluations/plan/cases.md) define the wider scope; the empirical-fork regression described below ran locally, but no comparative evaluation established Plan's benefit.
 
 Prototype's [five cases](evaluations/prototype/cases.md) cover parser behavior, operated UI, timing limits, unavailable environments, and failed-attempt cleanup. One local Pi parser smoke executed ten synthetic inputs, retained evidence, and removed owned scratch state. A separate Plan regression executed seven inputs without a Prototype sibling and stopped at a plan. Source bytes remained unchanged. UI, failure cleanup, native commands, cross-host behavior, and comparative benefit remain unverified.
 
@@ -172,7 +176,9 @@ Execute all units. Use the default review workflow. Do not push.
 
 The per-unit review-before-commit order is a new instruction contract. Earlier smoke covered behavior checks, sequential units, and final-review pending states; it does not validate the new order or its hook/re-review branches.
 
-Review's [five cases](evaluations/review/cases.md) cover actual repros, static security evidence, unrelated noise, incomplete ranges, and changed-head follow-up. Three local Pi sessions reproduced an injected retry defect without edits, kept Execute Plan acceptance incomplete without reviewer-call permission, and independently reviewed the resulting CLI artifact with no findings. The reviewer reran both CLI modes and preserved files. Executor-side acceptance closure after receiving that report, static-only findings, correction/re-review loops, native commands, and cross-host behavior remain untested. Earlier Execute Plan smoke predates this final-review gate.
+Research's [cases](evaluations/research/cases.md) cover pinned versions, source conflicts, missing answers, and requests that need no note. They have not run.
+
+Review's [cases](evaluations/review/cases.md) cover requirement coverage, actual repros, static security evidence, unrelated noise, incomplete ranges, and changed-head follow-up. Three local Pi sessions reproduced an injected retry defect without edits, kept Execute Plan acceptance incomplete without reviewer-call permission, and independently reviewed the resulting CLI artifact with no findings. The reviewer reran both CLI modes and preserved files. Executor-side acceptance closure after receiving that report, static-only findings, correction/re-review loops, native commands, and cross-host behavior remain untested. Earlier Execute Plan smoke predates this final-review gate.
 
 Keep workflow policy separate from host capabilities. The main session writes by default. A host-local instruction can prefer a tool such as crew for authorized independent work. Its tool schema owns invocation syntax and lifecycle; gstack owns task scope, evidence, and completion. Do not copy tool API details or machine paths into the portable skill.
 
@@ -246,11 +252,16 @@ skills/
   gstack-review/
     SKILL.md
     agents/openai.yaml
+  gstack-research/
+    SKILL.md
+    agents/openai.yaml
 docs/
   skill-authoring-survey.md
 evaluations/create-skill/
   cases.md
 evaluations/plan/
+  cases.md
+evaluations/research/
   cases.md
 evaluations/arena/
   cases.md
@@ -285,7 +296,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 
 Prerequisites: Python 3.10 or later, Ruby with its standard-library YAML/JSON support, and a POSIX `sh`. No extra Python packages are required. Missing prerequisites fail the suite rather than silently skip checks.
 
-The suite validates collection metadata, explicit-only declarations, literal local references, plain dashes, and the README installer under temporary HOME directories. Negative fixtures cover malformed metadata, automatic targets outside the collection, missing references, and installation conflicts. No real personal skill directory is modified.
+The suite validates collection metadata, declared invocation policies, literal local references, plain dashes, and the README installer under temporary HOME directories. Negative fixtures cover malformed metadata, automatic targets outside the collection, missing references, and installation conflicts. No real personal skill directory is modified.
 
 Reference checks support inline Markdown links in all checked files and literal code-span `.md` or `/LICENSE` paths in skill Markdown files, including references. Paths resolve relative to the containing file. They do not validate anchors, external URLs, reference-style Markdown, arbitrary command paths, or installed single-skill packaging. Policy checks validate declarations, not host runtime enforcement.
 
@@ -320,3 +331,5 @@ Execute Plan adapts pstack's [Feature playbook](https://github.com/cursor/plugin
 Review adapts pstack's [Interrogate](https://github.com/cursor/plugins/blob/main/pstack/skills/interrogate/SKILL.md) and [Blast Radius](https://github.com/cursor/plugins/blob/main/pstack/skills/blast-radius/SKILL.md). Its comment rubric adapts [Comment Sicko](https://github.com/cursor/plugins/blob/main/pstack/agents/comment-sicko.md) and [No comments](https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md). Review keeps source-supported findings when runtime execution is unavailable and leaves corrections to the caller.
 
 The [MIT license](LICENSE) retains the upstream copyright and permission notice. Include it when you redistribute copies or substantial portions of the skills.
+
+The refactor and interface-change rules in Plan adapt pstack's [Refactoring playbook](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/refactoring.md) and Matt Pocock's [skills](https://github.com/mattpocock/skills) `codebase-design` and `to-tickets`. Review's requirement coverage adapts his `code-review`, and Research adapts his `research`. The original skills do not need to be installed.

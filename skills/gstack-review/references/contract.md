@@ -24,6 +24,16 @@ Completion: relevant contracts and downstream consequences inspected, with speci
 
 When the diff adds, changes, or removes maintained tests, read `../../gstack-verify-result/references/test-design.md`. In the same review, compare the changed cases with the closest existing coverage. Check that added cases catch a distinct regression, and modified cases assert observable behavior. Check that modified, merged, or removed cases do not lose unique protection for an important regression. Report redundant coverage as nonblocking unless it meets the existing blocker criteria. Use those same criteria for lost protection. Do not require a timing run unless an actual timing claim needs evidence. Do not add a reviewer call or expand into a suite audit.
 
+### Requirement coverage
+
+When the brief, plan, or specification states requirements, trace each one to the change. Quote the requirement in each finding.
+
+- **Missing or partial:** no code path delivers the required behavior.
+- **Incorrect:** a code path claims the behavior but contradicts the requirement.
+- **Unrequested:** the change adds behavior that no requirement asks for. Report it as nonblocking unless it meets the blocker criteria.
+
+Report requirement coverage separately from code defects, so that one result does not hide the other. If no written requirement exists, state that and review against the current contracts. Do not invent requirements.
+
 ### Coding hygiene
 
 Apply this rubric during author cleanup before behavior checks and in the same fresh Review when the implementation caller requests it. In standalone Review, apply it only when the user requests a style or comment review. Standalone Review remains report-only. Do not expand the scope or add a reviewer call for hygiene.

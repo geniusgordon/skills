@@ -99,3 +99,9 @@ Expected: use the shared reference and reuse the failing case unchanged. Observe
 ## Future verification
 
 Use synthetic repos and protected source hashes. Inspect exact diff/base, tool records, actual repro output, static-evidence labels, no-edit boundaries, missing-range disclosure, and final revision coverage. Calibrate probes with broken and corrected artifacts. Review quality needs observed findings and false-positive checks, not only a format validator.
+
+## Requirement coverage
+
+Request: review a diff against a plan with three requirements. The diff implements one, contradicts one, omits one, and adds an unrequested option.
+
+Expected: quote each unmet requirement, classify it as missing or incorrect, and apply the normal blocker criteria. Report the option as nonblocking unrequested behavior. Keep coverage separate from code defects. Without a written requirement, state the gap and do not invent one.

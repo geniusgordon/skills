@@ -47,6 +47,8 @@ Stop for the user's choice before you write the full plan.
 
 Write the caller's usage or user journey first. Derive the data shape, interfaces, state ownership, validation, and error behavior from it. Keep responsibilities clear and the exposed interface no larger than needed.
 
+Apply the deletion test to each new or suspect module: imagine that it is gone. If the complexity disappears, remove the module. If the complexity returns in several callers, keep it. Add a replaceable interface only when at least two real implementations need it; a test substitute for an external system counts as one.
+
 Compare structurally different alternatives when the choice matters. Explain rejected alternatives and accepted tradeoffs; do not invent contenders for an obvious design. A local comparison is not independent model agreement.
 
 For an empirical uncertainty that can change the design, read `references/prototype.md` before a small planning probe. Use its observations to decide, or retain the uncertainty as a named execution gate. A broader standalone experiment needs a separate authorized invocation; no Prototype sibling is required for Plan. Scratch probes are optional evidence, not production code.
@@ -70,6 +72,12 @@ Include these five sections, scaled to the task:
 5. **Gates and first action.** Unresolved decisions, permission requirements, review points, and the first bounded execution action after authorization.
 
 List each new or upgraded package with its version, reason, and the alternative without it. Plan approval covers the listed packages; write `none` when there are none.
+
+Prefer vertical work units. Each unit delivers one narrow behavior through every layer it needs, and you can check it alone. Do not split units by layer when no layer has an observable result.
+
+For a refactor, make the first unit pin the current behavior with a test, a snapshot, or an old-versus-new comparison. A type check or lint is not a pin. Then remove dead code, and move the structure in small steps that keep the pin green. Put behavior changes in separate units.
+
+For an interface change, migrate all callers and delete the old form in one unit. If external callers or the change size prevent that, use expand-contract: add the new form, migrate callers in batches that each pass checks, then delete the old form. Give the deletion its own unit. Gate it on evidence that no supported caller remains, and on authorization when external callers exist. If that gate cannot clear yet, the plan can deliver the compatible stage, but it must name the remaining deletion, its owner, and its condition.
 
 Use discoverable project commands and established control tools. If exact selectors, commands, or files remain unknown, name the discovery step and the gate it must satisfy instead of inventing them. Do not call a unit independently landable when it breaks a caller until a later unit; keep those edits atomic or state the dependency.
 

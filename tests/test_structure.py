@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
+AUTOMATIC_SKILLS = {"gstack-bug-fix", "gstack-research", "gstack-review"}
 
 
 def parse_yaml(text):
@@ -46,12 +47,14 @@ def skill_errors(directory, *, collection=False):
     if not isinstance(description, str) or not description.strip() or len(description) > 1024:
         errors.append("description must contain 1-1024 characters and not be blank")
     if collection:
-        if metadata.get("disable-model-invocation") is not True:
-            errors.append("gstack collection skills must declare explicit-only invocation")
+        automatic = directory.name in AUTOMATIC_SKILLS
+        declared = metadata.get("disable-model-invocation")
+        if ("disable-model-invocation" in metadata) if automatic else (declared is not True):
+            errors.append("Claude Code and pi invocation must match AUTOMATIC_SKILLS")
         try:
             policy = parse_yaml((directory / "agents/openai.yaml").read_text())
-            if not isinstance(policy, dict) or not isinstance(policy.get("policy"), dict) or policy["policy"].get("allow_implicit_invocation") is not False:
-                errors.append("Codex policy must disable implicit invocation")
+            if not isinstance(policy, dict) or not isinstance(policy.get("policy"), dict) or policy["policy"].get("allow_implicit_invocation") is not automatic:
+                errors.append("Codex invocation policy must match AUTOMATIC_SKILLS")
         except (ValueError, OSError) as error:
             errors.append(f"invalid Codex policy: {error}")
     return errors
@@ -115,7 +118,7 @@ class StructureTests(unittest.TestCase):
             contract = (root / "references/contract.md").read_text()
             with self.subTest(skill=name):
                 self.assertIn("`references/contract.md`", wrapper)
-                self.assertIn("explicit standalone entrypoint", wrapper)
+                self.assertIn("standalone entrypoint", wrapper)
                 self.assertTrue(contract.startswith(heading + "\n"))
                 self.assertNotIn("\n---\nname:", contract)
         for name in ("gstack-execute-plan", "gstack-bug-fix", "gstack-create-skill"):
@@ -142,7 +145,11 @@ class StructureTests(unittest.TestCase):
             valid = "---\nname: example\ndescription: A useful capability.\n---\nBody\n"
             (directory / "SKILL.md").write_text(valid)
             self.assertEqual([], skill_errors(directory))
-            self.assertTrue(skill_errors(directory, collection=True))
+            policy = directory / "agents/openai.yaml"
+            policy.parent.mkdir()
+            policy.write_text("policy:\n  allow_implicit_invocation: false\n")
+            invocation_error = ["Claude Code and pi invocation must match AUTOMATIC_SKILLS"]
+            self.assertEqual(invocation_error, skill_errors(directory, collection=True))
             broken = [
                 "No frontmatter\n",
                 "---\n[unterminated\n---\n",
@@ -159,13 +166,20 @@ class StructureTests(unittest.TestCase):
                     (directory / "SKILL.md").write_text(body)
                     self.assertTrue(skill_errors(directory))
             (directory / "SKILL.md").write_text(valid.replace("description:", "disable-model-invocation: true\ndescription:"))
-            policy = directory / "agents/openai.yaml"
-            policy.parent.mkdir()
             for value in ("policy: [broken", "policy: {}", "policy:\n  allow_implicit_invocation: 'false'", "policy:\n  allow_implicit_invocation: true"):
                 policy.write_text(value)
                 self.assertTrue(skill_errors(directory, collection=True))
             policy.write_text("policy:\n  allow_implicit_invocation: false\n")
             self.assertEqual([], skill_errors(directory, collection=True))
+            automatic = Path(tmp) / "gstack-review"
+            (automatic / "agents").mkdir(parents=True)
+            (automatic / "agents/openai.yaml").write_text("policy:\n  allow_implicit_invocation: true\n")
+            body = valid.replace("name: example", "name: gstack-review")
+            (automatic / "SKILL.md").write_text(body)
+            self.assertEqual([], skill_errors(automatic, collection=True))
+            for value in ("true", "false"):
+                (automatic / "SKILL.md").write_text(body.replace("description:", f"disable-model-invocation: {value}\ndescription:"))
+                self.assertEqual(invocation_error, skill_errors(automatic, collection=True))
 
     def test_reference_fixtures(self):
         with tempfile.TemporaryDirectory() as tmp:
