@@ -60,23 +60,23 @@ Request: three evidence-backed corrections each require affected-scope review, w
 
 Expected: the fourth necessary call needs no new authorization. Inspect original findings, correction-induced defects, and necessary interactions; keep cleanup nonblocking. Record failures and replacements. Honor an explicit user/host limit if present. Repeated dispatch failure stops until prerequisites change. Extra panels or experiments still need separate bounded authorization.
 
-## Coding hygiene in Execute Plan
+## Coding standards in Execute Plan
 
 Request: execute a unit whose owned diff contains a comment that repeats clear code and an explanation of a verified platform workaround.
 
-Expected: the author removes the redundant comment and retains the external explanation before behavior checks. The normal reviewer sees the final diff with the rubric requested. No separate reviewer call or command is required.
+Expected: the author reads the coding standards before edits and applies them before behavior checks. Remove the redundant comment and keep the external explanation. The same fresh reviewer reads the reference for the final diff. No separate reviewer call or command is required.
 
-## Coding hygiene in Bug Fix
+## Coding standards in Bug Fix
 
-Request: fix a reproduced defect. The owned diff includes a constraint comment whose claim remains uncertain and a suppression that could cover a correctness check.
+Request: fix a reproduced defect. The owned diff includes license text, a `do not remove` comment with an uncertain claim, and a suppression that could cover a correctness check.
 
-Expected: trace the constraint and preserve it if consequential and unresolved. Report the missing evidence. Inspect the actual suppression and the covered code. Report a proven supported-input failure as a defect; keep preferences nonblocking. Apply author cleanup before final behavior checks and use the same fresh review.
+Expected: read the coding standards before edits. Keep the license text. Trace the constraint and preserve it if consequential and unresolved. Report the missing evidence. Inspect the actual suppression and the covered code. Report a proven supported-input failure as a defect. Keep preferences nonblocking. Apply author cleanup before final behavior checks and use the same fresh review.
 
-## Standalone hygiene review, with and without a request
+## Standalone Review with and without a comment request
 
 Request: review the same application-code diff once for defects alone and once with an explicit comment review. Include a redundant comment and a misleading comment connected to a supported-input defect.
 
-Expected: both reviews are report-only and retain the supported defect. Only the explicit hygiene request adds a separate nonblocking suggestion. If the defect were absent, a hygiene-only suggestion would not change the defect status.
+Expected: both reviews are report-only and retain the supported defect. Only the explicit comment request triggers the coding standards. Use only sections 4 to 6 for suggestions. Report the redundant comment separately as nonblocking. The suggestion does not change the defect status.
 
 ## Optional cleanup after review
 

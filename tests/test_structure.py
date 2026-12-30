@@ -138,6 +138,14 @@ class StructureTests(unittest.TestCase):
         self.assertIn("does not authorize merge or fix application", review)
         self.assertIn("verification alone grants no product edits or commits", verify)
 
+    def test_shared_coding_standards(self):
+        for name in ("gstack-plan", "gstack-execute-plan", "gstack-bug-fix"):
+            path = ROOT / "skills" / name / "SKILL.md"
+            with self.subTest(caller=name):
+                self.assertIn("`../gstack-review/references/coding-standards.md`", path.read_text())
+        path = ROOT / "skills/gstack-review/references/contract.md"
+        self.assertIn("`coding-standards.md`", path.read_text())
+
     def test_metadata_negative_fixtures_and_automatic_target(self):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp) / "example"

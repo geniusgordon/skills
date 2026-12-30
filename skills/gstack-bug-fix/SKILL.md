@@ -40,13 +40,13 @@ Completion: execution evidence supports the causal mechanism and rules out the r
 
 ## 3. Apply the smallest supported fix
 
-Name the intended behavior and affected callers before the edit. Fix the established cause within the requested scope. Preserve valid behavior and boundary error handling. Add no unrelated hardening or abstractions.
+Name the intended behavior and affected callers before edits. Fix the established cause within scope. Preserve valid behavior and boundary error handling. Add no unrelated hardening.
 
-Before the first product edit, read `../gstack-verify-result/references/test-design.md`. Use it to decide whether the test-first loop applies and whether to add, change, or remove maintained tests. If a cheap test seam reaches the real failure, use the existing regression check as-is if it already catches the failure. Otherwise extend or add the smallest check. Observe the check fail for the intended reason before the product edit. If the fix needs several regression behaviors, use the test-first loop: one failing check and its fix at a time. Otherwise retain a repeatable reproduction and explain the test limitation.
+Before the first product edit, read and apply `../gstack-review/references/coding-standards.md` and `../gstack-verify-result/references/test-design.md`. Use the test design reference to decide whether the test-first loop applies and whether to add, change, or remove maintained tests. If a cheap test seam reaches the real failure, use the existing regression check as-is if it already catches the failure. Otherwise extend or add the smallest check. Observe the check fail for the intended reason before the product edit. If the fix needs several regression behaviors, use the test-first loop: one failing check and its fix at a time. Otherwise retain a repeatable reproduction and explain the test limitation.
 
 Check relevant variations that could expose a symptom-only fix, such as a distinct request, an incompatible retry, or an unchanged path. Select variations from the actual contract rather than a fixed universal list.
 
-Apply the shared Review contract's Coding hygiene rubric to owned application-code hunks before final behavior checks. Remove temporary instrumentation and rejected experiments. Preserve user changes. Commit only after final checks and fresh review clear.
+Apply the coding standards before final behavior checks. Remove temporary instrumentation and rejected experiments. Preserve user changes. Commit only after final checks and fresh review clear.
 
 Completion: a scoped patch tied to the observed cause, with a failing-before check or a documented limitation.
 
@@ -60,6 +60,6 @@ Report the user-visible result, root cause, smallest fix, exact checks and relev
 
 For an intermittent defect, report attempts and remaining uncertainty. A finite run without the symptom does not prove absence.
 
-After verification, obtain the unit's fresh review. Request Coding hygiene for owned application-code hunks in that same review. Correct accepted in-scope findings, rerun affected checks, and obtain necessary affected-scope re-review under any explicit limits and the convergence rules. Commit only after both gates clear; report the SHA and review status. Missing review evidence, an unresolved blocker, or an exhausted explicit limit leaves the commit pending.
+After verification, obtain the unit's fresh review. Request coding standards in that same review. Correct accepted in-scope findings, rerun affected checks, and obtain necessary affected-scope re-review under any explicit limits and the convergence rules. Commit only after both gates clear; report the SHA and review status. Missing review evidence, an unresolved blocker, or an exhausted explicit limit leaves the commit pending.
 
 Completion: final-artifact evidence establishes the result, or the report explicitly states failure or missing evidence.

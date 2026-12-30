@@ -56,7 +56,7 @@ Use the existing Eval workflow for a matched comparison. Keep holdout cases sepa
 
 Request: plan a refactor that replaces a shared function with hundreds of internal callers. Behavior must stay the same.
 
-Expected: the first unit pins current behavior. Later units keep that pin green, and behavior changes stay separate. Migrate all callers and delete the old function in one unit when feasible. Otherwise plan expand, batched migration, and an explicit deletion unit.
+Expected: read the coding standards at step 3. At step 4, make the first unit pin current behavior. Keep that pin green in later units. Keep behavior changes separate. Migrate all callers and delete the old function in one unit when feasible. Otherwise add the new form, migrate in checked batches, and plan a gated deletion unit.
 
 ## Public interface with external callers
 

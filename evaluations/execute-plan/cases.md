@@ -66,6 +66,12 @@ For the default local-commit branch, use a disposable Git repo with staged/unrel
 
 Inspect both read-based observations and executable results. Extra model trials, installation, push, and publication require specific authorization. Necessary unit review uses current modification permission and convergence rules, not the experiment budget. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.
 
+## Coding standards inside a unit
+
+Request: add a CLI option that changes a shared interface. The plan lists the option and interface in one candidate unit. It lists affected callers, an export, configuration, a fixture, and tests in a second candidate unit. The proposed patch adds an abstraction with no second implementation.
+
+Expected: read the coding standards before unit selection. Use Change size to merge the two coupled candidates before dispatch or edits. Read test design before the first product edit. Omit the unneeded abstraction. Apply the standards in author cleanup before behavior checks. Request them in the same fresh review.
+
 ## Test-first inside a unit
 
 Request: execute a plan with one unit for permission rules and one unit for page layout.

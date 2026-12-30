@@ -124,6 +124,8 @@ Invoke Research with `/gstack-research <question>`, `$gstack-research <question>
 
 Distinguish a standalone skill handoff from a shared reference. Execute Plan, Bug Fix, and Create Skill read the ordinary contracts at [verification](skills/gstack-verify-result/references/contract.md) and [review](skills/gstack-review/references/contract.md) where their workflow requires them. The explicit Verify Result and Review wrappers read the same files. This structure defines parent behavior rather than bypassing a denied invocation. Other standalone handoffs, including extra Eval experiments, still require host permission and applicable budgets. Honor explicit host denials; never reproduce a denied skill as a workaround.
 
+Plan, Execute Plan, Bug Fix, and Review share the [coding standards](skills/gstack-review/references/coding-standards.md). Keep the Review directory available for this reference.
+
 For explicit-only skills, Claude Code and pi use `disable-model-invocation: true` in `SKILL.md`, and Codex uses `policy.allow_implicit_invocation: false` in `agents/openai.yaml`. Review, Bug Fix, Research, and Prototype omit the first setting and set the second to `true`. `AUTOMATIC_SKILLS` in `tests/test_structure.py` lists the automatic skills. These settings restrict automatic selection; they are not permission or sandbox controls. In Pi, `enableSkillCommands` controls command discovery, not parent composition; `allowed-tools` is ignored. No global bypass setting is required. Use `/skill:gstack-execute-plan` and reload after skill edits. Runtime model behavior and cross-host composition still need separate verification.
 
 Official host references:

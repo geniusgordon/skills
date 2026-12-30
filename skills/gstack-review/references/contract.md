@@ -34,16 +34,13 @@ When the brief, plan, or specification states requirements, trace each one to th
 
 Report requirement coverage separately from code defects, so that one result does not hide the other. If no written requirement exists, state that and review against the current contracts. Do not invent requirements.
 
-### Coding hygiene
+### Coding standards
 
-Apply this rubric during author cleanup before behavior checks and in the same fresh Review when the implementation caller requests it. In standalone Review, apply it only when the user requests a style or comment review. Standalone Review remains report-only. Do not expand the scope or add a reviewer call for hygiene.
+Read `coding-standards.md` in the same fresh Review if the implementation caller requests it. In standalone Review, read it only for a user request for style or comment review. Standalone Review remains report-only. Do not expand the scope or add a reviewer call.
 
-- Follow the target repository's contracts and conventions. Inspect owned application-code hunks, not every comment in each touched file. Preserve unrelated and user-owned work. Use the applicable contract for documentation and fixtures.
-- Remove comments that repeat the code, obvious section banners, commented-out code, and proven-dead paths introduced by the change. Prefer a clear name, type, or structure to a comment that explains surprising code the team controls. Simplify only when the current change becomes clearer and preserves behavior.
-- Keep legal or license text, public interface contracts, verified external constraints, issue or RFC references that explain constraints the code cannot express, and required tool directives with a checked purpose. Inspect the exact rule and covered code for correctness or safety suppressions. Do not remove or accept a suppression blindly.
-- Treat `do not remove` as a claim. Trace the relevant path. Preserve potentially consequential constraints when intent or ownership is unresolved, and report the missing evidence. If a replacement is warranted and authorized, encode and verify it with a type, check, or test before removing the explanation.
+Follow section 1 of the reference for applicability to owned application-code hunks. Documentation and fixtures use their own applicable contracts. Use only sections 4 to 6 of the reference as criteria for suggestions. Report these suggestions separately as nonblocking. Include a file and line, reason, and smallest correction. Suggestions do not change the defect status or require follow-up. Use the defect criteria below for material correctness, safety, or compatibility problems.
 
-Report hygiene-only observations separately as nonblocking suggestions. Include a file and line, reason, and smallest correction. They do not change the defect status or require follow-up. Material correctness, safety, or compatibility problems still use the defect criteria below. Either defer an optional post-review edit or apply the existing affected verification and re-review rules to the revised artifact. Do not treat the old review as coverage for changed bytes.
+Defer an optional post-review edit or apply the existing affected verification and re-review rules to the revised artifact. The old review does not cover changed bytes.
 
 ## 3. Check candidate findings
 
