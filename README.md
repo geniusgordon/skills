@@ -295,7 +295,7 @@ Keep private run records outside version control. The repository ignores `report
 
 The [verify-result comparison plan](evaluations/verify-result/plan.md) uses local cases rather than ongoing product work. The [pilot summary](evaluations/verify-result/pilot-summary.md) records the observed limits. Manual installation supports further trials, not a claim of proven benefit. Exclude the proposed skill from baseline runs, even after installation.
 
-The [Bug Fix comparison plan](evaluations/bug-fix/plan.md) adds a calibrated lost-response/retry case. Run `python3 evaluations/bug-fix/calibrate.py` to check the fixture. No agent behavior comparison has run for Bug Fix.
+The [Bug Fix comparison plan](evaluations/bug-fix/plan.md) adds a calibrated lost-response/retry case. Run `python3 evaluations/bug-fix/calibrate.py` to check the fixture. A later local comparison on one model found no regression for Bug Fix, Execute Plan, Plan, Review, Prototype, Research, or Create Skill. Four runs per case on synthetic projects do not prove a general improvement.
 
 ## Repository checks
 
