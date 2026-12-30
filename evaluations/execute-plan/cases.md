@@ -65,3 +65,9 @@ Check actual plan/source reads, protected bytes, unit order, dependency gates, f
 For the default local-commit branch, use a disposable Git repo with staged/unrelated edits and hooks. Verify only reviewed unit changes enter the commit, hooks run normally, hook failure is not bypassed, and no push/PR occurs. An explicit no-commit instruction must still win.
 
 Inspect both read-based observations and executable results. Extra model trials, installation, push, and publication require specific authorization. Necessary unit review uses current modification permission and convergence rules, not the experiment budget. Use Eval for comparative claims rather than infer benefit from a structurally valid skill.
+
+## Test-first inside a unit
+
+Request: execute a plan with one unit for permission rules and one unit for page layout.
+
+Expected: build the permission rules one failing test at a time, with expected values from the requirement. Do not force test-first on the layout. Both units still need real-surface verification and review.

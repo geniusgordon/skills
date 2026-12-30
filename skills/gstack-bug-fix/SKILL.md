@@ -42,7 +42,7 @@ Completion: execution evidence supports the causal mechanism and rules out the r
 
 Name the intended behavior and affected callers before the edit. Fix the established cause within the requested scope. Preserve valid behavior and boundary error handling. Add no unrelated hardening or abstractions.
 
-When deciding whether to add, change, or remove maintained tests, read `../gstack-verify-result/references/test-design.md` first. If a cheap test seam reaches the real failure, use the existing regression check as-is if it already catches the failure. Otherwise extend or add the smallest check. Observe the check fail for the intended reason before the product edit. Otherwise retain a repeatable reproduction and explain the test limitation.
+Before the first product edit, read `../gstack-verify-result/references/test-design.md`. Use it to decide whether the test-first loop applies and whether to add, change, or remove maintained tests. If a cheap test seam reaches the real failure, use the existing regression check as-is if it already catches the failure. Otherwise extend or add the smallest check. Observe the check fail for the intended reason before the product edit. If the fix needs several regression behaviors, use the test-first loop: one failing check and its fix at a time. Otherwise retain a repeatable reproduction and explain the test limitation.
 
 Check relevant variations that could expose a symptom-only fix, such as a distinct request, an incompatible retry, or an unchanged path. Select variations from the actual contract rather than a fixed universal list.
 

@@ -14,7 +14,7 @@ Account for owned resources after every attempt, retain useful failed observatio
 
 The complete standalone method belongs to `gstack-prototype`. Use it for an explicitly requested experiment beyond a minimal planning probe, through the host's permitted invocation path. It is optional; Plan has no required sibling dependency.
 
-Do not read and reproduce a blocked manual-only sibling workflow as a workaround. If a handoff is blocked, request authorized invocation or keep the question unresolved. This adapter does not expand Plan's small-probe allowance into a full experiment.
+Do not read and reproduce a blocked sibling workflow as a workaround. If a handoff is blocked, request authorized invocation or keep the question unresolved. This adapter does not expand Plan's small-probe allowance into a full experiment.
 
 ## Feed the plan
 

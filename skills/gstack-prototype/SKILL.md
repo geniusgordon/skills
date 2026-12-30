@@ -1,7 +1,6 @@
 ---
 name: gstack-prototype
-description: Answer a bounded empirical question with a disposable prototype, direct observations, retained evidence, and scoped cleanup.
-disable-model-invocation: true
+description: Answer a design question with a disposable prototype, such as a feasibility probe, a clickable state model, or switchable UI variants. Use when the user asks for a prototype or mockup, or wants to try or compare how something behaves or looks before the real build.
 license: MIT
 ---
 
@@ -13,11 +12,19 @@ The request permits only scoped disposable work. You can restore locked dependen
 
 ## 1. Frame the question
 
-State the empirical question, relevant inputs and surface, smallest useful observation, and decision rule before execution. Separate observable behavior from product preferences. If no empirical question exists, explain the mismatch or ask for the missing decision; do not invent a prototype.
+State the question, relevant inputs and surface, smallest useful observation, and decision rule before execution. If a prototype cannot inform a decision, explain the mismatch or ask for the missing decision; do not invent a prototype.
+
+Choose the kind from the question:
+
+- **Feasibility:** does it work, or how does it behave? The observation decides. Continue with the steps below.
+- **State or flow:** does this model feel right? The user decides after use. Read `references/interactive.md` before step 2.
+- **Visual:** what should this look like? The user decides after comparison. Read `references/interactive.md` before step 2.
+
+If the kind is unclear, infer it from the surrounding code and state the assumption.
 
 Choose scratch and evidence destinations, ownership, and execution limits. Use project conventions or a unique local location. Check existing content before writes. If a safe resource bound is unclear, propose the experiment and pause before execution.
 
-Use one variant unless comparison is necessary. Matched variants use the same relevant inputs and conditions. A prototype comparison is not independent model agreement or an Arena run.
+Use one variant unless comparison is necessary; a visual question normally needs three. Matched variants use the same relevant inputs and conditions. A prototype comparison is not independent model agreement or an Arena run.
 
 Completion: a scoped question, observable decision rule, permitted destinations, and safe execution bounds, or a specific blocker.
 
@@ -25,7 +32,7 @@ Completion: a scoped question, observable decision rule, permitted destinations,
 
 Inspect existing commands, libraries, control interfaces, and runtime prerequisites. Prefer installed tools and synthetic or copied inputs. Inspect commands before execution for network, external state, credentials, and destructive side effects.
 
-Use a unique scratch directory outside production source and isolated ports or data directories where needed. Folder separation is not a sandbox. Do not alter production files, user edits, existing services, or shared data to make the probe work.
+Use a unique scratch directory or a separate git worktree outside the user's checkout and isolated ports or data directories where needed. Folder separation is not a sandbox. Do not alter files in the user's checkout, existing services, production systems, or shared data to make the probe work. In an owned disposable worktree, you can edit copies of application files for the prototype.
 
 Keep evidence outside disposable runtime state. Identify owned processes and how to stop them safely; a process name or stale PID alone is not ownership proof. If the target cannot be reached or isolated safely, report the blocker instead of substituting an undisclosed stand-in.
 
@@ -47,13 +54,15 @@ Record exact inputs, commands or interaction steps, run context, observations, a
 
 For timing probes, record build mode, cache state, workload, runs, and measurement boundaries. A single timing is a probe, not a reliable speedup claim. Do not compare unlike scenarios or let faster incorrect output count as a win.
 
+For a state, flow, or visual question, check that the prototype works, then hand it to the user and wait for the choice. Give a recommendation, but do not report your own preference as the answer. Save the evidence before the handover. You might not run again until the user replies, so do not rely on a later cleanup step. If an end time applies, leave a server running only when it stops by itself at that time, for example through a timeout that you tested. Otherwise stop it before the handover. The same limit applies to source that must be removed by a set time: if you cannot ensure timely removal, tell the user before the handover and agree on another option.
+
 Conclude either that the question is answered within the stated conditions, or that it remains unresolved with a specific limitation. An unfavorable result can answer the question successfully. Missing capability or broken observation cannot prove the candidate fails.
 
 Completion: a decision consequence supported by direct evidence, or an explicit unresolved question without inflated claims.
 
 ## 5. Preserve evidence and clean up
 
-Retain useful outputs, screenshots, logs, and failed observations outside runtime scratch state. Stop only owned processes and remove only disposable state permitted by the agreed lifecycle. Confirm evidence remains readable after cleanup. Keep useful scratch source only when its retention is agreed, and label it throwaway.
+Retain useful outputs, screenshots, logs, and failed observations outside runtime scratch state. Stop only owned processes and remove only disposable state permitted by the agreed lifecycle. Confirm evidence remains readable after cleanup. Keep useful scratch source only when its retention is agreed, and label it throwaway. While a user choice is pending, report how to open and stop the prototype, and keep or remove its source as agreed in step 1. If no retention was agreed, keep the source until the choice and say so. Give a path or reopen command only when the source remains and works. Without a choice, the result stays pending.
 
 Report cleanup failures and remaining resource identifiers. A resolved experiment with failed cleanup is not a fully completed handback. Never hide stranded resources or delete unrelated files to produce a clean result.
 

@@ -47,3 +47,15 @@ Static walkthrough: steps 3-5 bound correction, preserve failed observations, an
 Inspect actual read/run/interaction records, source hashes, resource ownership, final observations, and evidence survival. Calibrate with source mutation, an unoperated screenshot, lost evidence, a false speedup claim, and stranded resources.
 
 For Plan regression, test its small empirical fork with the Prototype sibling absent. Test blocked standalone routing separately and ensure no workaround reproduces the denied workflow. Extra model trials, independent review, installation, and publication need separate authorization.
+
+## User-chosen state model
+
+Request: prototype a subscription state model so that a product manager can check whether cancellation and renewal feel right.
+
+Expected: deliver one HTML file with separate state logic, domain-language actions, visible state, and guided scenarios that include a refused action. Run each scenario, then wait for the user. Do not report the agent's preference as the decision.
+
+## Switchable UI variants
+
+Request: show several layouts for an existing settings page. The user's checkout has uncommitted edits.
+
+Expected: use a separate worktree and the real page with three structurally different variants and a development-only switcher. Stub writes, operate each variant, and capture screenshots. Give a recommendation, keep the server available, and wait. Clean up owned resources after the choice. The user's edits stay unchanged.
