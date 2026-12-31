@@ -22,7 +22,7 @@ Find an existing test, command, or control interface that observes the condition
 
 A build proves compilation, not runtime behavior. A cached screenshot or another agent's report does not establish the current result. If a check observes only part of a condition, record the gap.
 
-Add a small repeatable check only when existing tools cannot establish the result. Do not build a new harness for a one-off check. Respect permissions and use disposable data. Ask before destructive verification, production writes, or extra paid services.
+When a repeatable check must detect a concrete defect, use `structural-checks.md` to select and validate it. Add a small check only when existing tools cannot establish the result. Do not build a new harness for a one-off check. Respect permissions and use disposable data. Ask before destructive verification, production writes, or extra paid services.
 
 Completion: a reachable check for each condition, or a specific blocker.
 

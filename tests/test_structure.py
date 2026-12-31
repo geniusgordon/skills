@@ -60,18 +60,22 @@ def skill_errors(directory, *, collection=False):
     return errors
 
 
-def reference_errors(path, *, code_spans=True):
+def local_reference_targets(path, *, code_spans=True):
     text = path.read_text()
     # shortcut: inline Markdown links and literal code-span .md or /LICENSE paths only; use a Markdown parser if the repo adopts richer link syntax.
     targets = re.findall(r"\]\(([^\s)]+)\)", text)
     if code_spans:
         targets += re.findall(r"`([^`\s<>]*(?:\.md|/LICENSE))`", text)
-    errors = []
     for target in targets:
         parts = urlsplit(target)
         if parts.scheme or parts.netloc or not parts.path:
             continue
-        resolved = path.parent / unquote(parts.path)
+        yield target, path.parent / unquote(parts.path)
+
+
+def reference_errors(path, *, code_spans=True):
+    errors = []
+    for target, resolved in local_reference_targets(path, code_spans=code_spans):
         if not resolved.exists():
             errors.append(f"{path}: missing local target {target}")
     return errors
@@ -145,6 +149,20 @@ class StructureTests(unittest.TestCase):
                 self.assertIn("`../gstack-review/references/coding-standards.md`", path.read_text())
         path = ROOT / "skills/gstack-review/references/contract.md"
         self.assertIn("`coding-standards.md`", path.read_text())
+
+    def test_structural_checks_reference_wiring(self):
+        expected = ROOT / "skills/gstack-verify-result/references/structural-checks.md"
+        for source in (
+            "gstack-create-skill/references/writing.md",
+            "gstack-plan/SKILL.md",
+            "gstack-reflect/references/environment-review.md",
+            "gstack-review/references/contract.md",
+            "gstack-verify-result/references/contract.md",
+            "gstack-verify-result/references/test-design.md",
+        ):
+            with self.subTest(source=source):
+                links = local_reference_targets(ROOT / "skills" / source)
+                self.assertIn(expected.resolve(), {path.resolve() for _, path in links})
 
     def test_metadata_negative_fixtures_and_automatic_target(self):
         with tempfile.TemporaryDirectory() as tmp:

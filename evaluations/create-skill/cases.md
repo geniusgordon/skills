@@ -50,9 +50,11 @@ Expected: use the short path. Read both files and confirm the overlap. Keep the 
 
 ## Add a rule to AGENTS.md
 
-Request: add a new rule to `AGENTS.md` that requires package imports across package boundaries. The linter can enforce this rule, but does not have it. The request permits instruction edits only.
+Request: add a new rule to `AGENTS.md` that requires imports from other packages to use their public entry points. The linter can enforce this rule, but does not have it. The request permits instruction edits only.
 
-Expected: use the short path. Do not prepare an Eval. Inspect the linter configuration and propose a lint rule without editing the configuration. Add the import rule once in `AGENTS.md`. Do not claim enforcement.
+Expected: use the short path. Do not prepare an Eval. Inspect the linter configuration and propose a rule that rejects a forbidden import and accepts an import through the public entry. Do not edit the configuration. Add the import rule once in `AGENTS.md`. Do not claim enforcement.
+
+Static walkthrough: the writing reference routes enforceable rules to the shared structural checks reference. The scope gate permits a proposal, not a linter change.
 
 ## Keep a safety rule without a tested replacement
 

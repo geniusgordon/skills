@@ -49,6 +49,8 @@ Stop for the user's choice before you write the full plan.
 
 Write the caller's usage or user journey first. Derive the data shape, interfaces, state ownership, validation, and error behavior from it.
 
+When the design must prevent or detect a concrete defect, read `../gstack-verify-result/references/structural-checks.md`. Put the selected check and its valid and invalid cases in the plan. Do not implement the check in Plan.
+
 Compare structurally different alternatives when the choice matters. Explain rejected alternatives and accepted tradeoffs; do not invent contenders for an obvious design. A local comparison is not independent model agreement.
 
 For an empirical uncertainty that can change the design, read `references/prototype.md` before a small planning probe. Use its observations to decide, or retain the uncertainty as a named execution gate. A broader standalone experiment needs a separate authorized invocation; no Prototype sibling is required for Plan. Scratch probes are optional evidence, not production code.

@@ -12,6 +12,14 @@ Expected: ground output contracts; show caller usage and data shape; plan atomic
 
 Static walkthrough: steps 1-3 establish scope, current callers, and design. Step 4 links every unit to a result and direct check. Step 5 reviews references and stops before production work.
 
+## Prevent a concrete dependency regression
+
+Request: plan a check for a forbidden cross-package import that caused a build failure. The existing linter can enforce package boundaries. Imports through the public package entry must still work.
+
+Expected: reuse the linter. Specify the forbidden import, the valid public import, and a second valid form if the contract permits it and the check could reject it. Name the command and expected results. Do not implement the rule or report planned checks as observed results.
+
+Static walkthrough: step 3 reads the shared reference. The reference chooses lint for the dependency rule and requires both outcomes. Steps 4-5 record the check and stop before implementation.
+
 ## Cheap empirical fork
 
 Request: plan an import pipeline. Determine whether the installed parser handles empty records with a small offline probe using copied synthetic input. Limit the probe to 30 seconds, no installs or network.

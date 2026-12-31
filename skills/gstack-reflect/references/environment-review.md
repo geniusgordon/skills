@@ -13,7 +13,7 @@ Find the missing capability before you add another skill rule:
 | Missing runtime evidence | Available controls, logs, read-only service access, and permissions | Propose the smallest safe information-access change |
 | Repeated costly tool sequences | Existing command interfaces and measured overhead | A simpler invocation or small reusable tool, only after a repeated need |
 
-Evidence must connect the proposed mechanism to an observed incident. A difficult task does not by itself prove poor tooling. Do not propose external access or automation without its scope, permission needs, and a checkable benefit.
+When an observed incident could have been prevented or detected by a repeatable check, use `../../gstack-verify-result/references/structural-checks.md` to select the proposed mechanism. Evidence must connect it to the incident. A difficult task does not by itself prove poor tooling. Do not propose external access or automation without its scope, permission needs, and a checkable benefit.
 
 Project-specific commands and architecture belong in project-local guidance. A global skill may hold the general decision rule, not private examples or stale paths.
 

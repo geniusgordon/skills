@@ -4,10 +4,7 @@ Use these rules for skills, AGENTS.md, CLAUDE.md, and other agent instructions.
 
 ## Enforce rules before you write them
 
-- Prefer a type, lint rule, test, or script to prose for a rule that a check can enforce.
-- Reuse an existing check. If a new check is outside the request, propose it instead of adding it.
-- Before you remove prose that a new check replaces, show that the check rejects a violation and accepts valid input.
-- Never delete a safety, security, or permission rule until a tested check enforces the same limit.
+Prefer enforcement to prose when a reliable check can enforce the rule. Read `../../gstack-verify-result/references/structural-checks.md` before you add or replace prose for such a rule. Never delete a safety, security, or permission rule until a tested check enforces the same limit.
 
 ## Put information where the agent needs it
 
