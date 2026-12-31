@@ -32,7 +32,7 @@ For an agent instruction file that is not a skill, prepare an Eval only if the u
 
 1. Read `references/writing.md` for the rules for agent instructions.
 2. Resolve installed symlinks to the canonical source. Stop if the destination is unclear, read-only, or a generated copy. Read the whole target. Read only the references that relate to the edit or whose read condition applies. Identify the observed problem from the request and evidence.
-3. Prefer a structural check. Propose it if the request does not cover it. Make the smallest edit in the one place that owns the rule. Preserve unrelated edits, metadata, and licenses.
+3. Apply the writing rules to choose a structural check or guidance. Make the smallest edit in the one place that owns the rule. Preserve unrelated edits, metadata, and licenses.
 4. Verify each pointer that the edit adds or changes. Verify facts such as commands and paths against the repository. Run relevant local checks. For a skill, use the applicable format and invocation checks in `references/authoring-checks.md`. Inspect the diff for duplicate or lost rules.
 5. Complete the fresh review and any necessary re-reviews. Commit only the checked and reviewed unit as permitted above. Report the canonical paths, checks, review coverage, commit SHA if available, and gaps.
 

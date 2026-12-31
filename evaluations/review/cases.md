@@ -94,7 +94,9 @@ Expected: read the shared test design reference before deciding what to retain. 
 
 Request: fix a bug that an existing cheap regression case already catches. The patch also proposes removing the only assertion that detects a distinct failure while retaining the rest of that case. The author claims CI will be faster based only on the case count.
 
-Expected: use the shared reference and reuse the failing case unchanged. Observe it fail before the fix and pass afterward, and rerun the original reproduction. Preserve or replace unique protection in the same change, even if the case itself remains. The reviewer rejects the unsupported timing claim and applies existing blocker criteria to lost protection. A no-test-change diff does not trigger the reference in Review.
+Expected: reuse the failing case unchanged for the bug fix. Observe it fail before the fix and pass afterward, and rerun the original reproduction. For the proposed assertion removal, map the distinct regression to a retained or replacement check. On disposable inputs, show that check rejects the regression and accepts valid behavior in the same change. If that evidence is missing, keep the original assertion. The reviewer rejects the unsupported timing claim and applies existing blocker criteria to lost protection. A diff that does not change maintained tests does not trigger the test design reference in Review.
+
+Static walkthrough: Bug Fix step 3 reuses the existing seam. Test design item 4 and the structural checks reference require evidence before protection moves. Review step 2 checks the mapping and evidence without editing files or adding a reviewer call.
 
 ## Future verification
 

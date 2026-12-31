@@ -24,6 +24,8 @@ Completion: relevant contracts and downstream consequences inspected, with speci
 
 When the diff adds, changes, or removes maintained tests, read `../../gstack-verify-result/references/test-design.md`. In the same review, compare the changed cases with the closest existing coverage. Check that added cases catch a distinct regression, and modified cases assert observable behavior. Check that modified, merged, or removed cases do not lose unique protection for an important regression. Report redundant coverage as nonblocking unless it meets the existing blocker criteria. Use those same criteria for lost protection. Do not require a timing run unless an actual timing claim needs evidence. Do not add a reviewer call or expand into a suite audit.
 
+When the diff adds, changes, or removes a structural check, use `../../gstack-verify-result/references/structural-checks.md` to inspect the invariant and the valid and invalid evidence for the checks that will enforce it. Apply the same blocker criteria and read-only limits.
+
 ### Requirement coverage
 
 When the brief, plan, or specification states requirements, trace each one to the change. Quote the requirement in each finding.
